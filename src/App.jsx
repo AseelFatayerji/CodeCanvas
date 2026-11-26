@@ -84,8 +84,7 @@ function App() {
 
       <Hero2D isMobile={isMobile} />
       <Services2D isMobile={isMobile} />
-      <Process2D isMobile={isMobile} />
-      <TechStacks isMobile={isMobile} />
+
       <div
         className={`relative select-none ${isMobile ? "scale-50" : "scale-100"}`}
         ref={badgeWrap}
@@ -99,7 +98,7 @@ function App() {
         >
           <polygon
             points="125,45 141.82323793166384,62.21482129121056 165,55.7179676972449 170.9619407771256,79.03805922287441 194.28203230275508,85 187.78517870878943,108.17676206833615 205,125 187.78517870878943,141.82323793166384 194.2820323027551,165 170.9619407771256,170.9619407771256 165.00000000000003,194.28203230275508 141.82323793166387,187.78517870878943 125,205 108.17676206833617,187.78517870878943 85.00000000000001,194.2820323027551 79.03805922287444,170.96194077712562 55.717967697244916,165.00000000000003 62.214821291210576,141.8232379316639 45,125.00000000000001 62.214821291210555,108.17676206833617 55.71796769724487,85.00000000000006 79.03805922287441,79.03805922287441 84.99999999999997,55.717967697244916 108.1767620683361,62.214821291210576"
-            className="fill-teal-300 stroke-black"
+            className="fill-[#5BE6A6] stroke-black"
             strokeWidth="2"
             transform="translate(0 0) rotate(0 125 125) scale(1)"
           />
@@ -107,8 +106,8 @@ function App() {
             x="125"
             y="127"
             textAnchor="middle"
-            className="sedgwick-ave-regular fill-black"
-            fontSize="40"
+            className="sedgwick-ave-regular fill-black rot"
+            fontSize="30"
             fontWeight="900"
           >
             100%
@@ -141,6 +140,8 @@ function App() {
       </div>
 
       <Projects2D isMobile={isMobile} />
+      <Process2D isMobile={isMobile} />
+      <TechStacks isMobile={isMobile} />
       <Contact2D isMobile={isMobile} />
       <Banner isMobile={isMobile} />
       <footer className="w-full h-20 bg-black/30 flex items-center justify-center select-none">

@@ -67,7 +67,7 @@ function TechStacks({ isMobile }) {
       >
         <motion.div
           variants={slideIn}
-          className="absolute inset-x-0 flex items-center justify-center gap-3 md:gap-5 -rotate-3 text-3xl md:text-5xl sedgwick-ave-regular"
+          className="absolute inset-x-0 flex items-center justify-center gap-3 md:gap-5 -rotate-3 text-3xl md:text-5xl hand-written"
         >
           <Decor
             loop="bob"

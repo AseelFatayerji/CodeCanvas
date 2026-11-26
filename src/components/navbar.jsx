@@ -80,7 +80,7 @@ function Navbar({ isMobile }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="shadow-[3px_3px_0_#fff] transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_#000] active:translate-x-0.75 active:translate-y-0.75 active:shadow-none grid place-items-center size-11 border-2 border-white bg-[#141414] text-white rounded-lg"
+            className="shadow-[3px_3px_0_#fff] transition-[translate,box-shadow] bg-[#A66BFF] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_#000] active:translate-x-0.75 active:translate-y-0.75 active:shadow-none grid place-items-center size-11 border-2 border-white text-white rounded-lg"
           >
             <FontAwesomeIcon icon={faGithub} className="text-3xl" />
           </a>

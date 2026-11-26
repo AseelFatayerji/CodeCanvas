@@ -27,7 +27,7 @@ function Services2D({ isMobile }) {
       name: "UI/UX",
       icon: faUikit,
       disc: "Simple, user-centered interfaces.",
-      color: "text-[#C7FF2F]",
+      color: "text-[#5BE6A6]",
     },
     {
       name: "Apps",

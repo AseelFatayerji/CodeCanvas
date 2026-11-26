@@ -5,7 +5,7 @@ function Banner({ isMobile }) {
   const medium = useMediaQuery({ query: "(min-height: 750px)" });
 
   return (
-    <div className="w-full flex bg-[#C7FF2F] p-12 justify-between select-none border-y-4 border-black md:p-15">
+    <div className="w-full flex bg-[#5BE6A6] p-12 justify-between select-none border-y-4 border-black md:p-15">
       {isMobile ? (
         <>
           <div className="flex">
@@ -36,7 +36,7 @@ function Banner({ isMobile }) {
               {medium && <div className="sm:h-25 md:h-15" />}
               <div className="justify-end align-middle flex flex-col">
                 <span
-                  className={`shadow-[5px_5px_0_#000] transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[2px_2px_0_#000] active:translate-x-1.25 active:translate-y-1.25 active:shadow-none bg-[#141414] text-white border-4 border-black rounded-lg font-bold select-none px-6 py-4 text-center`}
+                  className={`shadow-[5px_5px_0_#fff] transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[2px_2px_0_#000] active:translate-x-1.25 active:translate-y-1.25 active:shadow-none bg-[#141414] text-white border-4 border-black rounded-lg font-bold select-none px-6 py-4 text-center`}
                 >
                   Soon...
                 </span>
@@ -67,14 +67,14 @@ function Banner({ isMobile }) {
               </h6>
               <h2 className="text-5xl font-black">
                 Check Out The
-                <b className="text-purple-600 font-black">3D Mode </b>of this
+                <b className="text-purple-600 font-black"> 3D Mode </b>of this
                 Portfolio
               </h2>
             </div>
           </div>
           <div className="justify-center align-middle flex flex-col">
             <span
-              className={`shadow-[5px_5px_0_#000] transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[2px_2px_0_#000] active:translate-x-1.25 active:translate-y-1.25 active:shadow-none bg-[#141414] text-white border-4 border-black rounded-lg font-bold select-none px-6 py-4 text-center`}
+              className={`shadow-[5px_5px_0_#ffff] transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[2px_2px_0_#000] active:translate-x-1.25 active:translate-y-1.25 active:shadow-none bg-[#141414] text-white border-4 border-black rounded-lg font-bold select-none px-6 py-4 text-center`}
             >
               Soon...
             </span>

@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Gugi&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Modern+Antiqua&family=Sora:wght@100..800&display=swap");
 
 :root {
-  font-family: "Gugi", sans-serif;
+  font-family: "Bungee", sans-serif;
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
@@ -11,8 +11,9 @@
   padding: 0;
 }
 
-.sedgwick-ave-regular {
-  font-family: "Sedgwick Ave", cursive;
+.hand-written {
+  font-family: "Caveat", cursive;
+  font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }

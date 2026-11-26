@@ -24,6 +24,7 @@ function Projects2D({ isMobile }) {
   const grid = useRef(null);
   const username = "AseelFatayerji";
   const icons = [faBurger, faCloudSun, faBookAtlas];
+  const colors = ["#A66BFF", "#8EC5FF", "#5BE6A6"];
 
   useEffect(() => {
     axios
@@ -86,7 +87,7 @@ function Projects2D({ isMobile }) {
   }, [loading]);
 
   return (
-    <section id="Projects" className="bg-pink-400 py-5 border-y-4 border-black">
+    <section id="Projects" className="bg-[#FF6FB5] py-5 border-y-4 border-black">
       <div className="relative ">
         {!isMobile && (
           <>
@@ -100,23 +101,6 @@ function Projects2D({ isMobile }) {
             >
               SELECTED WORK
             </motion.h2>
-
-            <Decor
-              className="absolute right-[15%] top-[-0.8rem] z-20"
-              loop="pulse"
-              origin="15% 85%"
-              min={0.55}
-              duration="2.4s"
-              inView
-              delay={0.5}
-            >
-              <Ticks
-                className="rotate-40 h-30 w-30"
-                color="#000"
-                strokeWidth={3}
-                innerRadius={12}
-              />
-            </Decor>
           </>
         )}
 
@@ -127,7 +111,7 @@ function Projects2D({ isMobile }) {
           delay={0.8}
           duration="4.5s"
         >
-          <div className="relative flex flex-col items-center justify-center gap-2 sedgwick-ave-regular">
+          <div className="relative flex flex-col items-center justify-center gap-2">
             <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
               A Few Projects
             </h3>
@@ -151,11 +135,12 @@ function Projects2D({ isMobile }) {
                 link={project.link}
                 disc={project.disc}
                 demo={project.demo}
+                color={colors[index]}
                 icon={icons[index]}
               />
             </div>
           ))}
-          <div className="project-card">
+          {/* <div className="project-card">
             <Project2D
               name={"Beadazzle Studio"}
               repo={"//"}
@@ -166,7 +151,7 @@ function Projects2D({ isMobile }) {
               demo={"//"}
               icon={faMoneyBill}
             />
-          </div>
+          </div> */}
         </div>
       </div>
       {isMobile && (

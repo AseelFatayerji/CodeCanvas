@@ -82,7 +82,7 @@ function Contact2D({ isMobile }) {
   };
 
   return (
-    <section id="Contact" className="w-full h-fit">
+    <section id="Contact" className="w-full h-fit border-t-white border-t-4 ">
       <motion.div
         className="relative z-10 flex flex-col md:flex-row "
         variants={container}
@@ -101,7 +101,7 @@ function Contact2D({ isMobile }) {
               </motion.h2>
               <motion.h2
                 variants={wipe}
-                className="sedgwick-ave-regular -rotate-3 text-xl md:text-4xl lg:text-5xl text-pink-400 underline decoration-4 underline-offset-8 mt-3 w-fit"
+                className="hand-written -rotate-3 text-xl md:text-4xl lg:text-5xl text-[#FF6FB5] underline decoration-4 underline-offset-8 mt-3 w-fit"
               >
                 SOMETHING GREAT!
               </motion.h2>
@@ -120,7 +120,7 @@ function Contact2D({ isMobile }) {
                     key={item.label}
                     className="flex items-center gap-3"
                   >
-                    <span className="shadow-[3px_3px_0_#fff] flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-pink-400 text-black">
+                    <span className="shadow-[3px_3px_0_#fff] flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-[#FF6FB5] text-black">
                       <FontAwesomeIcon
                         icon={item.icon}
                         className="text-xs md:text-sm"
@@ -182,7 +182,7 @@ function Contact2D({ isMobile }) {
             >
               <button
                 type="submit"
-                className="send shadow-[5px_5px_0_#fff] transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[2px_2px_0_#fff] active:translate-x-1.25 active:translate-y-1.25 active:shadow-none bg-[#141414] text-white font-bold p-2 gap-2 flex items-center rounded-lg border-4 border-black overflow-hidden cursor-pointer outline-none focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black"
+                className="send shadow-[5px_5px_0_#fff] transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[2px_2px_0_#000] active:translate-x-1.25 active:translate-y-1.25 active:shadow-none bg-[#141414] text-white font-bold p-2 gap-2 flex items-center rounded-lg border-4 border-black overflow-hidden cursor-pointer outline-none focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black"
               >
                 <div className="svg-wrapper-1">
                   <div className="svg-wrapper">

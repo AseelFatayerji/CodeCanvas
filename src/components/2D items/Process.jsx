@@ -21,7 +21,7 @@ const STEPS = [
     title: "Discover",
     icon: faMagnifyingGlass,
     disc: "We talk about your goals, your users, and what the project needs to do.",
-    bg: "bg-[#C7FF2F]",
+    bg: "bg-[#5BE6A6]",
     tilt: "-rotate-2 md:-rotate-3",
     offset: "",
   },
@@ -29,7 +29,7 @@ const STEPS = [
     title: "Design",
     icon: faCompassDrafting,
     disc: "Wireframes and a clickable prototype, so you see it before it's built.",
-    bg: "bg-[#75fffd]",
+    bg: "bg-[#8EC5FF]",
     tilt: "rotate-2",
     offset: "lg:mt-10",
   },
@@ -37,7 +37,7 @@ const STEPS = [
     title: "Build",
     icon: faLaptopCode,
     disc: "Clean, responsive code with a solid back end behind it.",
-    bg: "bg-pink-400",
+    bg: "bg-[#FF6FB5]",
     tilt: "-rotate-2",
     offset: "",
   },
@@ -106,7 +106,7 @@ function Process2D({ isMobile }) {
       >
         <FontAwesomeIcon
           icon={faCircleNotch}
-          className="text-4xl text-pink-400 md:text-7xl"
+          className="text-4xl text-[#FF6FB5] md:text-7xl"
         />
       </Decor>
 
@@ -132,7 +132,7 @@ function Process2D({ isMobile }) {
               className={`${step.bg} ${step.tilt} h-full rounded-2xl p-4 text-black transition-transform duration-300 hover:rotate-0 hover:scale-105 sm:p-5`}
             >
               <div className="flex items-start justify-between">
-                <span className="sedgwick-ave-regular text-4xl leading-none sm:text-5xl">
+                <span className="hand-written text-4xl leading-none sm:text-5xl">
                   {index + 1}
                 </span>
                 <FontAwesomeIcon
@@ -140,7 +140,7 @@ function Process2D({ isMobile }) {
                   className="text-xl sm:text-2xl"
                 />
               </div>
-              <h3 className="sedgwick-ave-regular mt-3 text-xl sm:mt-4 sm:text-2xl">
+              <h3 className="hand-written mt-3 text-xl sm:mt-4 sm:text-2xl">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm text-pretty">{step.disc}</p>

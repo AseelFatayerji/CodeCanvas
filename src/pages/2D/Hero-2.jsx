@@ -34,12 +34,12 @@ function Hero2D({ isMobile }) {
     <div
       id="Hero"
       ref={root}
-      className="pl-5 pt-10 flex h-screen w-screen border-b-3 border-white/40 md:pl-10"
+      className="pl-5 pt-10 flex h-screen w-screen border-b-3 border-white md:pl-10"
     >
       <div className="justify-center flex flex-col ">
-        <div className="flex text-7xl font-bold text-pink-400 sedgwick-ave-regular ">
-          <h2 className="hero-line">
-            <BouncyView text="HELLO, WORLD!" />
+        <div className="flex text-6xl font-bold text-[#FF6FB5] hand-written">
+          <h2 className="hero-line  -rotate-5">
+            <BouncyView text="Hello, world!" />
           </h2>
           {!isMobile && (
             <Decor
@@ -56,10 +56,10 @@ function Hero2D({ isMobile }) {
             </Decor>
           )}
         </div>
-        <div className="text-lg md:text-4xl py-5 font-bold text-white">
-          <div className="flex pl-6 md:pl-0 md:flex-row md:gap-8 w-full ">
+        <div className="text-lg md:text-3xl py-5 font-bold text-white">
+          <div className="flex pl-6 md:pl-0 md:flex-row md:gap-3 w-full ">
             <h1
-              className={`hero-line select-none text-center md:text-left ${TEXT_SHADOW}`}
+              className={`hero-line text-6xl select-none text-center md:text-left ${TEXT_SHADOW}`}
             >
               I'M ASEEL
             </h1>
@@ -78,13 +78,13 @@ function Hero2D({ isMobile }) {
             )}
           </div>
           <h1
-            className={`hero-line relative z-20 pointer-events-none text-pretty select-none mt-4 text-center md:text-left ${TEXT_SHADOW}`}
+            className={`hero-line relative z-20 pointer-events-none text-pretty select-none -mt-3 text-center md:text-left ${TEXT_SHADOW}`}
           >
             A SOFTWARE DEV
           </h1>
         </div>
-        <div className="flex flex-col  md:flex-row">
-          <div className="anim-bounce test-sm  -rotate-4 w-fit  flex flex-col items-center mt-5 justify-center sedgwick-ave-regular md:text-lg md:mt-0">
+        <div className="flex flex-col mt-15  md:flex-row">
+          <div className="anim-bounce test-sm  -rotate-4 w-fit  flex flex-col items-center  justify-center hand-written md:text-lg md:mt-0">
             <h3 className="bg-purple-400 p-3 rounded-lg border-4 border-purple-400  shadow-[5px_5px_0_#fff] w-fit text-center select-none">
               I design beautiful & functional web apps
             </h3>
