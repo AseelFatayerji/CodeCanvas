@@ -18,22 +18,16 @@ function Services2D({ isMobile }) {
 
   const services = [
     {
-      name: "Websites",
+      name: "Web Development",
       icon: faLaptopCode,
       disc: "Scalable, and quick web apps with robust back-end architectures and user-friendly front-end interfaces.",
       color: "text-blue-300",
     },
     {
-      name: "UI/UX",
+      name: "UI/UX Design",
       icon: faUikit,
       disc: "Simple, user-centered interfaces.",
       color: "text-[#5BE6A6]",
-    },
-    {
-      name: "Apps",
-      icon: faMobileScreenButton,
-      disc: "Cross-platform and mobile apps with an emphasis on usability and maintainability.",
-      color: "text-pink-300",
     },
     {
       name: "Database",
@@ -85,32 +79,35 @@ function Services2D({ isMobile }) {
     <div
       id="Services"
       ref={root}
-      className="w-screen p-10 flex justify-evenly select-none flex-col md:flex-row"
+      className="w-[50%] p-10 flex text-black select-none flex-col "
     >
-      <div className="flex gap-2 justify-center md:flex-col md:justify-start">
-        <h2 className="service-title text-center text-5xl md:text-9xl select-none">
-          WHAT
-        </h2>
-        <h2 className="service-title text-center text-5xl md:text-9xl select-none">
-          I DO
+      <div className="justify-start">
+        <h2 className="service-title text-3xl md:text-5xl select-none">
+          WHAT I DO
         </h2>
       </div>
-      <div className="flex flex-col md:flex-row">
+      <ul className="flex flex-col gap-5 mt-8">
         {services.map((service) => (
-          <div className="service-item md:w-[20%]" key={service.name}>
-            <div className="m-4 p-4 justify-center text-center">
+          <li
+            key={service.name}
+            className="service-item grid grid-cols-[auto_1fr] items-center gap-x-4 md:w-[80%]"
+          >
+            <span className="flex size-20 items-center justify-center rounded-full bg-black">
               <FontAwesomeIcon
                 icon={service.icon}
-                className={`text-5xl mb-4 ${service.color}`}
+                className={`text-3xl text-white`}
               />
-              <h3 className="text-xl font-bold mb-2">{service.name}</h3>
-              <p className="text-neutral-500 text-pretty text-sm">
-                {service.disc}
-              </p>
-            </div>
-          </div>
+            </span>
+
+            <h3 className="justify-self-start px-2 py-1 text-xl md:text-2xl font-extrabold font-sans">
+              {service.name}
+            </h3>
+            {/* <p className="col-start-2 max-w-prose text-base md:text-lg leading-snug text-black text-pretty">
+              {service.disc}
+            </p> */}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

@@ -79,11 +79,15 @@ function App() {
   }, []);
 
   return (
-    <main className="overflow-x-clip">
+    <main className="overflow-x-clip main-bg">
       <Navbar isMobile={isMobile} />
 
       <Hero2D isMobile={isMobile} />
-      <Services2D isMobile={isMobile} />
+      <div className="m-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly relative">
+        <Services2D isMobile={isMobile} />
+        <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
+        <Projects2D isMobile={isMobile} />
+      </div>
 
       <div
         className={`relative select-none ${isMobile ? "scale-50" : "scale-100"}`}
@@ -139,7 +143,6 @@ function App() {
         )}
       </div>
 
-      <Projects2D isMobile={isMobile} />
       <Process2D isMobile={isMobile} />
       <TechStacks isMobile={isMobile} />
       <Contact2D isMobile={isMobile} />

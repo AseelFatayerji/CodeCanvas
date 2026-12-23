@@ -34,7 +34,7 @@ function Hero2D({ isMobile }) {
     <div
       id="Hero"
       ref={root}
-      className="pl-5 pt-10 flex h-screen w-screen border-b-3 border-white md:pl-10"
+      className="pl-5 pt-10 flex h-screen w-screen md:pl-10"
     >
       <div className="justify-center flex flex-col ">
         <div className="flex text-6xl font-bold text-[#FF6FB5] hand-written">

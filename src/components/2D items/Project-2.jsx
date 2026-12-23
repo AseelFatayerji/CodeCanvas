@@ -1,12 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 
-const btn =
-  "inline-block rounded-xl border-[3px] border-[#111] px-5 py-2 font-bold text-[#111] " +
-  "shadow-[5px_5px_0_#111] transition duration-100 " +
-  "hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_#111] " +
-  "active:translate-x-[5px] active:translate-y-[5px] active:shadow-none";
-
 export default function Project2D({
   name,
   disc,
@@ -18,14 +12,13 @@ export default function Project2D({
 }) {
   return (
     <article
-      className="group flex h-full w-full max-w-sm select-none flex-col overflow-hidden rounded-2xl
+      className="group flex h-full w-full select-none flex-col overflow-hidden rounded-3xl
         border-[3px] border-[#111] bg-white text-[#111]
         shadow-[6px_6px_0_var(--card-shadow,#111)]
         font-['Space_Grotesk',system-ui,sans-serif]"
     >
-      {/* Thumbnail / icon area */}
       <div
-        className="relative grid h-44 place-items-center border-b-[3px] border-[#111]"
+        className="relative grid h-28 shrink-0 place-items-center border-b-[3px] border-[#111] p-5"
         style={{ backgroundColor: color }}
       >
         <span className="absolute left-3 top-3 flex gap-1.5" aria-hidden="true">
@@ -36,20 +29,18 @@ export default function Project2D({
         <FontAwesomeIcon
           icon={icon}
           aria-hidden="true"
-          className="text-6xl transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
+          className="text-5xl transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
         />
       </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-['Bungee',sans-serif] text-2xl uppercase leading-tight">
+      <div className="flex flex-1 flex-col gap-1 p-4">
+        <h3 className="font-['Bungee',sans-serif] text-lg uppercase leading-tight">
           {name}
         </h3>
 
-        <p className="mt-2 text-base text-pretty">{disc}</p>
+        <p className="text-sm font-medium leading-snug text-pretty line-clamp-4">{disc}</p>
 
         {tags.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <ul className="mt-1 flex flex-wrap gap-2">
             {tags.map((tag) => (
               <li
                 key={tag}
@@ -61,23 +52,23 @@ export default function Project2D({
           </ul>
         )}
 
-        <div className="mt-auto flex flex-wrap gap-4 pt-5">
+        <div className="mt-auto flex flex-wrap gap-3 pt-4 pb-1 text-sm">
           <a
             href={demo}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${btn}`}
+            className="btn"
             style={{ backgroundColor: color }}
           >
-            View Demo
+            Demo
           </a>
           <a
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${btn} bg-white`}
+            className="btn bg-white"
           >
-            View Repo
+            Code
           </a>
         </div>
       </div>

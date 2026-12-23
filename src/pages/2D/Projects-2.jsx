@@ -87,13 +87,12 @@ function Projects2D({ isMobile }) {
   }, [loading]);
 
   return (
-    <section id="Projects" className="bg-[#FF6FB5] py-5 border-y-4 border-black">
+    <section id="Projects" className="-mt-14 text-black">
       <div className="relative ">
         {!isMobile && (
           <>
-            {/* white fill + hard black offset shadow keeps the look, adds contrast */}
             <motion.h2
-              className="font-bold text-center text-3xl select-none mr-15 md:text-[6.5rem] md:block hidden text-white [text-shadow:0.05em_0.05em_0_#000]"
+              className="font-bold text-3xl pl-10 select-none md:text-5xl md:block hidden"
               initial={{ x: -200, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.5 }}
@@ -105,7 +104,7 @@ function Projects2D({ isMobile }) {
         )}
 
         <Decor
-          className="absolute top-0 right-5 -rotate-8 w-fit scale-70 md:scale-100 md:right-10"
+          className="absolute -top-15 right-5 -rotate-8 w-fit scale-70 md:scale-100 md:right-3"
           loop="bob"
           inView
           delay={0.8}
@@ -119,40 +118,41 @@ function Projects2D({ isMobile }) {
               I'm Proud of.
             </h3>
             <div className="absolute z-10 top-5 -right-22 rotate-55">
-              <Arrow direction="left" flipY flipX curves={1} size={200} />
+              <Arrow direction="left" flipY flipX curves={1} size={200} color="white" />
             </div>
           </div>
         </Decor>
       </div>
 
-      <div className="w-full justify-center pt-10 md:px-10 md:pt-0">
-        <div className="flex overflow-y-scroll justify-evenly" ref={grid}>
-          {prjs.map((project, index) => (
-            <div className="project-card" key={project.name}>
-              <Project2D
-                name={project.name}
-                repo={project.repo}
-                link={project.link}
-                disc={project.disc}
-                demo={project.demo}
-                color={colors[index]}
-                icon={icons[index]}
-              />
-            </div>
-          ))}
-          {/* <div className="project-card">
+      <div
+        ref={grid}
+        className="grid grid-flow-col auto-cols-[minmax(14rem,1fr)] gap-5 overflow-x-auto px-6 pt-4 pb-6 md:px-10"
+      >
+        {prjs.map((project, index) => (
+          <div className="project-card" key={project.name}>
             <Project2D
-              name={"Beadazzle Studio"}
-              repo={"//"}
-              link={"//"}
-              disc={
-                "A fully functional e-commerce website for a handmade bead charm business, built with React, Tailwind CSS, and Firebase."
-              }
-              demo={"//"}
-              icon={faMoneyBill}
+              name={project.name}
+              repo={project.repo}
+              link={project.link}
+              disc={project.disc}
+              demo={project.demo}
+              color={colors[index % colors.length]}
+              icon={icons[index % icons.length]}
             />
-          </div> */}
-        </div>
+          </div>
+        ))}
+        {/* <div className="project-card">
+          <Project2D
+            name={"Beadazzle Studio"}
+            repo={"//"}
+            link={"//"}
+            disc={
+              "A fully functional e-commerce website for a handmade bead charm business, built with React, Tailwind CSS, and Firebase."
+            }
+            demo={"//"}
+            icon={faMoneyBill}
+          />
+        </div> */}
       </div>
       {isMobile && (
         <motion.div
