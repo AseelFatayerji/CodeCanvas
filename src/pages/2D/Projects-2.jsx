@@ -87,7 +87,7 @@ function Projects2D({ isMobile }) {
   }, [loading]);
 
   return (
-    <section id="Projects" className="-mt-14 text-black">
+    <section id="Projects" className="-mt-9 text-black">
       <div className="relative ">
         {!isMobile && (
           <>
@@ -103,25 +103,6 @@ function Projects2D({ isMobile }) {
           </>
         )}
 
-        <Decor
-          className="absolute -top-15 right-5 -rotate-8 w-fit scale-70 md:scale-100 md:right-3"
-          loop="bob"
-          inView
-          delay={0.8}
-          duration="4.5s"
-        >
-          <div className="relative flex flex-col items-center justify-center gap-2">
-            <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
-              A Few Projects
-            </h3>
-            <h3 className="bg-[#141414] text-white py-2 px-3 -mt-2.5 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
-              I'm Proud of.
-            </h3>
-            <div className="absolute z-10 top-5 -right-22 rotate-55">
-              <Arrow direction="left" flipY flipX curves={1} size={200} color="white" />
-            </div>
-          </div>
-        </Decor>
       </div>
 
       <div
@@ -129,7 +110,7 @@ function Projects2D({ isMobile }) {
         className="grid grid-flow-col auto-cols-[minmax(14rem,1fr)] gap-5 overflow-x-auto px-6 pt-4 pb-6 md:px-10"
       >
         {prjs.map((project, index) => (
-          <div className="project-card" key={project.name}>
+          <div className="project-card mt-5" key={project.name}>
             <Project2D
               name={project.name}
               repo={project.repo}

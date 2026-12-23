@@ -15,6 +15,7 @@ import { faAsterisk } from "@fortawesome/free-solid-svg-icons";
 import Decor from "./components/shapes/Decor";
 import TechStacks from "./components/2D items/TechStacks";
 import Process2D from "./components/2D items/Process";
+import Arrow from "./components/shapes/Arrow";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,9 +82,7 @@ function App() {
   return (
     <main className="overflow-x-clip main-bg">
       <Navbar isMobile={isMobile} />
-
       <Hero2D isMobile={isMobile} />
-
       {/* <div
         className={`relative z-10 select-none ${isMobile ? "scale-50" : "scale-100"}`}
         ref={badgeWrap}
@@ -142,7 +141,34 @@ function App() {
         <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
         <Projects2D isMobile={isMobile} />
       </div>
-
+      <div className="relative">
+        <Decor
+          className="absolute -top-140 -rotate-8 w-fit z-20 scale-70 md:scale-100 md:right-15"
+          loop="bob"
+          inView
+          delay={0.8}
+          duration="4.5s"
+        >
+          <div className="relative flex flex-col items-center justify-center gap-2">
+            <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
+              A Few Projects
+            </h3>
+            <h3 className="bg-[#141414] text-white py-2 px-3 -mt-2.5 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
+              I'm Proud of.
+            </h3>
+            <div className="absolute z-10 top-5 -right-22 rotate-55">
+              <Arrow
+                direction="left"
+                flipY
+                flipX
+                curves={1}
+                size={200}
+                color="white"
+              />
+            </div>
+          </div>
+        </Decor>
+      </div>
       <div className="mx-10 flex justify-evenly gap-5">
         <div className="my-5 w-3/4 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
           <Process2D isMobile={isMobile} />
@@ -151,8 +177,12 @@ function App() {
           <TechStacks isMobile={isMobile} />
         </div>
       </div>
-      <Contact2D isMobile={isMobile} />
-      <Banner isMobile={isMobile} />
+      <div className="mx-10 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
+        <Contact2D isMobile={isMobile} />
+      </div>
+      <div className="mx-10 my-5 border-2 border-gray-600 bg-[#5BE6A6] rounded-4xl items-center justify-evenly">
+        <Banner isMobile={isMobile} />
+      </div>
       <footer className="w-full h-20 bg-black/30 flex items-center justify-center select-none">
         <p className="text-gray-400 text-sm">
           &copy; {year} Aseel Fatayerji. All rights reserved.

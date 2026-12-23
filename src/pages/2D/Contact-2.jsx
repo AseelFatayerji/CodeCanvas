@@ -82,7 +82,7 @@ function Contact2D({ isMobile }) {
   };
 
   return (
-    <section id="Contact" className="w-full h-fit border-t-white border-t-4 ">
+    <section id="Contact" className=" ">
       <motion.div
         className="relative z-10 flex flex-col md:flex-row "
         variants={container}
@@ -90,7 +90,7 @@ function Contact2D({ isMobile }) {
         whileInView="visible"
         viewport={{ once: true, amount: 0.25 }}
       >
-        <div className=" md:w-full">
+        <div className="md:w-full">
           <div className="flex gap-3 pl-5 px-3 pt-5 md:pt-10 lg:pl-16 lg:px-10 lg:pt-16">
             <div className="select-none md:w-[60%] lg:w-[80%]">
               <motion.h2
@@ -145,7 +145,7 @@ function Contact2D({ isMobile }) {
           </div>
         </div>
 
-        <div className="bg-blue-300 h-fit text-[#141414] px-8 py-7 md:w-[45%] md:pl-[10%] md:pr-16 md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+        <div className="bg-blue-300 h-fit rounded-r-3xl text-[#141414] px-8 py-7 md:w-[45%] md:pl-[10%] md:pr-16 md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
           <form className="w-full flex flex-col space-y-5" onSubmit={onSubmit}>
             <motion.span
               variants={rise}

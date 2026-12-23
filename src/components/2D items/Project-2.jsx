@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React from "react";
+import React, { useState } from "react";
 
 export default function Project2D({
   name,
@@ -9,7 +9,15 @@ export default function Project2D({
   icon,
   tags = [],
   color = "#a66bff",
+  image,
 }) {
+  const [failed, setFailed] = useState(false);
+  const preview =
+    image ??
+    (demo?.startsWith("http")
+      ? `https://api.microlink.io/?url=${encodeURIComponent(demo)}&screenshot=true&meta=false&embed=screenshot.url`
+      : null);
+
   return (
     <article
       className="group flex h-full w-full select-none flex-col overflow-hidden rounded-3xl
@@ -18,19 +26,27 @@ export default function Project2D({
         font-['Space_Grotesk',system-ui,sans-serif]"
     >
       <div
-        className="relative grid h-28 shrink-0 place-items-center border-b-[3px] border-[#111] p-5"
+        className="relative grid h-36 shrink-0 place-items-center overflow-hidden border-b-[3px] border-[#111]"
         style={{ backgroundColor: color }}
       >
-        <span className="absolute left-3 top-3 flex gap-1.5" aria-hidden="true">
+        <FontAwesomeIcon icon={icon} aria-hidden="true" className="text-5xl" />
+        {preview && !failed && (
+          <img
+            src={preview}
+            alt={`Preview of ${name}`}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+          />
+        )}
+        <span
+          className="absolute left-3 top-3 flex gap-1.5 rounded-full bg-white/90 p-1.5"
+          aria-hidden="true"
+        >
           <i className="h-3 w-3 rounded-full bg-[#111]" />
           <i className="h-3 w-3 rounded-full bg-[#111]" />
           <i className="h-3 w-3 rounded-full bg-[#111]" />
         </span>
-        <FontAwesomeIcon
-          icon={icon}
-          aria-hidden="true"
-          className="text-5xl transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
-        />
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h3 className="font-['Bungee',sans-serif] text-lg uppercase leading-tight">

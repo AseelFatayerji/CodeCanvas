@@ -5,7 +5,7 @@ function Banner({ isMobile }) {
   const medium = useMediaQuery({ query: "(min-height: 750px)" });
 
   return (
-    <div className="w-full flex bg-[#5BE6A6] p-12 justify-between select-none border-y-4 border-black md:p-15">
+    <div className="w-full flex p-12 justify-between select-none ">
       {isMobile ? (
         <>
           <div className="flex">
