@@ -83,14 +83,9 @@ function App() {
       <Navbar isMobile={isMobile} />
 
       <Hero2D isMobile={isMobile} />
-      <div className="m-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly relative">
-        <Services2D isMobile={isMobile} />
-        <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
-        <Projects2D isMobile={isMobile} />
-      </div>
 
-      <div
-        className={`relative select-none ${isMobile ? "scale-50" : "scale-100"}`}
+      {/* <div
+        className={`relative z-10 select-none ${isMobile ? "scale-50" : "scale-100"}`}
         ref={badgeWrap}
       >
         <svg
@@ -141,10 +136,21 @@ function App() {
             />
           </Decor>
         )}
+      </div> */}
+      <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly relative">
+        <Services2D isMobile={isMobile} />
+        <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
+        <Projects2D isMobile={isMobile} />
       </div>
 
-      <Process2D isMobile={isMobile} />
-      <TechStacks isMobile={isMobile} />
+      <div className="mx-10 flex justify-evenly gap-5">
+        <div className="my-5 w-3/4 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
+          <Process2D isMobile={isMobile} />
+        </div>
+        <div className="my-5 w-1/4 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
+          <TechStacks isMobile={isMobile} />
+        </div>
+      </div>
       <Contact2D isMobile={isMobile} />
       <Banner isMobile={isMobile} />
       <footer className="w-full h-20 bg-black/30 flex items-center justify-center select-none">

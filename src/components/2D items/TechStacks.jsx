@@ -58,31 +58,17 @@ function TechStacks({ isMobile }) {
     { icon: faBootstrap, color: "#8312FA" },
   ];
   return (
-    <div className="flex flex-col gap-4 pb-5">
+    <div className="flex flex-col justify-between ">
       <motion.div
-        className="relative flex px-10 pb-8 w-full"
+        className=" flex px-5 pb-8 mb-10 "
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
       >
         <motion.div
           variants={slideIn}
-          className="absolute inset-x-0 flex items-center justify-center gap-3 md:gap-5 -rotate-3 text-3xl md:text-5xl hand-written"
+          className=" flex p-5 items-center justify-start gap-3 md:gap-5 -rotate-3 text-3xl md:text-5xl hand-written"
         >
-          <Decor
-            loop="bob"
-            inView
-            delay={0.6}
-            duration="4.5s"
-            draggable={!isMobile}
-          >
-            <Squiggle
-              className="h-4 w-10 md:h-6 md:w-14"
-              color="#ffffff"
-              strokeWidth={2}
-            />
-          </Decor>
-
           <span>Tech Stacks</span>
 
           <Decor
@@ -100,16 +86,18 @@ function TechStacks({ isMobile }) {
           </Decor>
         </motion.div>
       </motion.div>
-      <ScrollVelocity
-        rows={[first_line, second_line]}
-        velocity={60}
-        itemSize={isMobile ? 45 : 56}
-        gap={isMobile ? 25 : 48}
-        fadeEdges
-        draggable
-        pauseOnHover
-        skewWithVelocity={8}
-      />
+      <div className="-mt-10">
+        <ScrollVelocity
+          rows={[first_line, second_line]}
+          velocity={60}
+          itemSize={isMobile ? 45 : 50}
+          gap={isMobile ? 25 : 40}
+          fadeEdges
+          draggable
+          pauseOnHover
+          skewWithVelocity={8}
+        />
+      </div>
     </div>
   );
 }
