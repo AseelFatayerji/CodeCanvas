@@ -20,6 +20,9 @@ import {
   faPython,
   faReact,
 } from "@fortawesome/free-brands-svg-icons";
+import { Font } from "three-stdlib";
+import { faTerminal } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const slideIn = {
   hidden: { x: -200, opacity: 0 },
@@ -78,10 +81,9 @@ function TechStacks({ isMobile }) {
             duration="3.8s"
             draggable={!isMobile}
           >
-            <Squiggle
-              className="h-4 w-10 md:h-6 md:w-14"
-              color="#ffffff"
-              strokeWidth={2}
+            <FontAwesomeIcon
+              icon={faTerminal}
+              className=" text-3xl md:text-4xl text-green-400"
             />
           </Decor>
         </motion.div>

@@ -20,7 +20,7 @@ function HeroIMage() {
   return (
     <div className="relative flex h-full min-h-112 w-full items-center justify-center">
       <motion.div
-        className="absolute h-[89%] w-[85%] -rotate-8 rounded-[58%_42%_46%_54%/48%_52%_48%_52%] bg-[#AD8DFF]"
+        className="absolute h-[89%] w-[85%] -rotate-8 rounded-[58%_42%_46%_54%/48%_52%_48%_52%] bg-[#8E23F8]"
         initial={{ scale: 0.05, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{

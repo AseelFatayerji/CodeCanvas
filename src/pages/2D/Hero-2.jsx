@@ -85,10 +85,10 @@ function Hero2D({ isMobile }) {
         </div>
         <div className="flex flex-col mt-15  md:flex-row">
           <div className="anim-bounce test-sm  -rotate-4 w-fit  flex flex-col items-center  justify-center hand-written md:text-lg md:mt-0">
-            <h3 className="bg-purple-400 p-3 rounded-lg border-4 border-purple-400  shadow-[5px_5px_0_#fff] w-fit text-center select-none">
+            <h3 className="bg-[#8E23F8] p-3 rounded-lg border-4 border-[#8E23F8]  shadow-[5px_5px_0_#fff] w-fit text-center select-none">
               I design beautiful & functional web apps
             </h3>
-            <h3 className="bg-purple-400 p-3 rounded-lg border-4 border-purple-400 -mt-1 shadow-[5px_5px_0_#fff] w-fit text-center select-none">
+            <h3 className="bg-[#8E23F8] p-3 rounded-lg border-4 border-[#8E23F8] -mt-1 shadow-[5px_5px_0_#fff] w-fit text-center select-none">
               that provide seamless UI/UX.
             </h3>
           </div>

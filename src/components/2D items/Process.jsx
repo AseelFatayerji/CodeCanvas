@@ -120,7 +120,7 @@ function Process2D({ isMobile }) {
       >
         <DotShape
           className="w-56 h-40 rounded-[4rem]"
-          dot="#75fffd"
+          dot="#8E23F8"
           gap="16px"
         />
       </Decor>
