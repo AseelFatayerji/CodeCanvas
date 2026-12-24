@@ -20,7 +20,7 @@ function HeroIMage() {
         viewBox="0 0 200 200"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="absolute h-[92%] w-[90%] left-20 -rotate-8 overflow-visible fill-[#8E23F8]"
+        className="absolute h-[92%] w-[90%] left-40 -rotate-8 overflow-visible fill-[#8E23F8]"
         initial={{ scale: 0.05, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{
@@ -38,17 +38,17 @@ function HeroIMage() {
         loop="bob"
         delay={0.5}
       >
-        <DotShape className="h-24 w-24" dot="#fff" dotSize="2px" gap="14px" />
+        <DotShape className="h-24 w-24" dot="#5BE6A6" dotSize="2px" gap="14px" />
       </Decor>
       <Decor
-        className="absolute bottom-24 left-0 z-2"
+        className="absolute bottom-5 left-30 z-2"
         loop="bob"
         delay={0.6}
         duration="5s"
       >
         <DotShape
           className="h-28 w-27"
-          dot="#2F6BFF"
+          dot="#ffff"
           dotSize="2px"
           gap="14px"
         />
@@ -72,7 +72,7 @@ function HeroIMage() {
         <FontAwesomeIcon icon={faPlus} className="text-2xl text-[#FB64B6]" />
       </Decor>
       <Decor
-        className="absolute rotate-25 left-16 top-[25%] z-20"
+        className="absolute rotate-25 left-16 top-[45%] z-20"
         loop="rotate"
         delay={1}
         duration="5s"
@@ -92,7 +92,7 @@ function HeroIMage() {
         loop="bounce"
         delay={1.2}
       >
-        <Ticks className="h-16 w-16 rotate-270" color="#2F6BFF" />
+        <Ticks className="h-16 w-16 rotate-270" color="#8E23F8" />
       </Decor>
       <Decor
         className="absolute left-46 top-[58%] z-20"
@@ -110,7 +110,7 @@ function HeroIMage() {
       >
         <FontAwesomeIcon
           icon={faCode}
-          className="text-[#FB64B6] text-[5rem] -rotate-26"
+          className="text-[#FB64B6] text-[5rem] -rotate-15"
         />
       </Decor>
     </div>

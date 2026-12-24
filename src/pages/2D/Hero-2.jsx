@@ -43,7 +43,7 @@ function Hero2D({ isMobile }) {
       </div>
       {!isMobile && (
         <Decor
-          className="absolute -rotate-5 ml-[33%]  bottom-10"
+          className="absolute -rotate-5 ml-[33%]  bottom-20"
           loop="bob"
           delay={0.7}
           duration="5s"
@@ -67,9 +67,9 @@ function Hero2D({ isMobile }) {
                 delay={0.7}
                 duration="5s"
               >
-                <text className="text-[#8E23F8]">
-                  {"{ "} {" }"}
-                </text>
+                <b className="text-[#8E23F8]">
+                  {"{ }"}
+                </b>
               </Decor>
               <Decor
                 className="absolute -rotate-5 ml-[33%] mt-10"
