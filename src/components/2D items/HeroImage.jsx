@@ -38,7 +38,7 @@ function HeroIMage() {
         loop="bob"
         delay={0.5}
       >
-        <DotShape className="h-24 w-24" dot="#5BE6A6" dotSize="2px" gap="14px" />
+        <DotShape className="h-24 w-24" dot="#FFD84D" dotSize="2px" gap="14px" />
       </Decor>
       <Decor
         className="absolute bottom-5 left-30 z-2"
@@ -65,7 +65,7 @@ function HeroIMage() {
         <TerminalBadge className="w-64" />
       </Decor>
       <Decor
-        className="absolute rotate-25 bottom-20 right-16 z-20"
+        className="absolute rotate-25 bottom-5 right-16 z-20"
         loop="rotate"
         delay={0.9}
       >
@@ -100,7 +100,7 @@ function HeroIMage() {
         delay={1.3}
         duration="2.8s"
       >
-        <Ticks className="size-12 -rotate-45 " color="#75fffd" />
+        <Ticks className="size-12 -rotate-45 " color="#7FB9FC" />
       </Decor>
       <Decor
         className="absolute right-12  top-56 z-20"

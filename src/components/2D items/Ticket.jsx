@@ -25,7 +25,7 @@ export default function CertificateTicket({
 
   return (
     <article
-      className="relative flex min-h-44 w-full max-w-sm text-black"
+      className="relative flex min-h-44 w-full max-w-sm text-black select-none"
       style={{ rotate: `${tilt}deg` }}
     >
       <div

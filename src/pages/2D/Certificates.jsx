@@ -8,7 +8,7 @@ function Certificates() {
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState(null);
   const dialog = useRef(null);
-  const COLORS = ["#FF6FB5", "#5BE6A6", "#8EC5FF", "#FFFFFF"];
+  const COLORS = ["#FF6FB5", "#FFD84D", "#8EC5FF", "#FFFFFF"];
 
   const certificates = __CERTIFICATES__.map((file, i) => {
     const [issuer, name, year] = file.name

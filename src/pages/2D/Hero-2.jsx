@@ -39,7 +39,7 @@ function Hero2D({ isMobile }) {
       className="relative overflow-x-clip pl-5 pt-10 flex h-screen w-screen md:pl-10"
     >
       <div className="pointer-events-none absolute top-0 left-0 z-0 h-full w-full overflow-hidden">
-        <CornerBlob className="h-auto w-1/4 text-[#5BE6A6]" />
+        <CornerBlob className="h-auto w-1/4 text-[#FFD84D]" />
       </div>
       {!isMobile && (
         <Decor
@@ -50,7 +50,7 @@ function Hero2D({ isMobile }) {
         >
           <FontAwesomeIcon
             icon={faHashtag}
-            className="text-blue-300 text-[5rem]"
+            className="text-[#FFD84D] text-[5rem]"
           />
         </Decor>
       )}
@@ -109,11 +109,11 @@ function Hero2D({ isMobile }) {
           </h1>
         </div>
         <div className="flex flex-col mt-15  md:flex-row">
-          <div className="anim-bounce test-sm  -rotate-4 w-fit  flex flex-col items-center  justify-center hand-written md:text-lg md:mt-0">
-            <h3 className="bg-[#8E23F8] p-3 rounded-lg border-4 border-[#8E23F8]  shadow-[5px_5px_0_#fff] w-fit text-center select-none">
+          <div className="anim-bounce  -rotate-4 w-fit  flex flex-col items-center  justify-center hand-written md:text-lg md:mt-0">
+            <h3 className="bg-[#7FB9FC] p-3 rounded-lg test-xl border-4 border-[#7FB9FC]  shadow-[5px_5px_0_#fff] w-fit text-center select-none">
               I design beautiful & functional web apps
             </h3>
-            <h3 className="bg-[#8E23F8] p-3 rounded-lg border-4 border-[#8E23F8] -mt-1 shadow-[5px_5px_0_#fff] w-fit text-center select-none">
+            <h3 className="bg-[#7FB9FC] p-3 rounded-lg test-xl border-4 border-[#7FB9FC] -mt-1 shadow-[5px_5px_0_#fff] w-fit text-center select-none">
               that provide seamless UI/UX.
             </h3>
           </div>

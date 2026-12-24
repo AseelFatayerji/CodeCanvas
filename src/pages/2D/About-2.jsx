@@ -23,7 +23,7 @@ const CODE = [
   ],
   [[20, 62, "#fff"]],
   [
-    [20, 28, "#C8FF1E"],
+    [20, 28, "#FFD84D"],
     [4, 34, "#FF6FB5"],
   ],
   [[10, 44, "#B77BFF"]],
@@ -32,7 +32,7 @@ const CODE = [
 
 function AboutMe() {
   return (
-    <section className="border-2 border-gray-600 rounded-4xl bg-[#8E23F8] relative overflow-hidden w-full z-1 ">
+    <section className="border-2 border-gray-600 rounded-4xl bg-[#8E23F8] relative overflow-hidden w-full z-1 select-none ">
       <div className="absolute -bottom-10 -right-4 -z-10 w-[50%] rotate-180 ">
         <CornerBlob className="text-[#6B12C9] overflow-hidden" />
       </div>
