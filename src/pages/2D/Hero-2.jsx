@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import {
+  faCode,
   faEarthAsia,
   faGlobe,
   faHashtag,
+  faTerminal,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import DotShape from "../../components/shapes/DotShape";
@@ -11,7 +13,6 @@ import Decor from "../../components/shapes/Decor";
 import BouncyView from "../../components/interactive/BouncyText";
 import HeroIMage from "../../components/2D items/HeroImage";
 
-// Hard, zero-blur text shadow that scales with the font size
 const TEXT_SHADOW = "[text-shadow:0.06em_0.06em_0_#FB64B6]";
 
 function Hero2D({ isMobile }) {
@@ -34,26 +35,51 @@ function Hero2D({ isMobile }) {
     <div
       id="Hero"
       ref={root}
-      className="pl-5 pt-10 flex h-screen w-screen md:pl-10"
+      className="relative overflow-x-clip pl-5 pt-10 flex h-screen w-screen md:pl-10"
     >
+      {!isMobile && (
+        <Decor
+          className="absolute -rotate-5 ml-[33%]  bottom-10"
+          loop="bob"
+          delay={0.7}
+          duration="5s"
+        >
+          <FontAwesomeIcon
+            icon={faHashtag}
+            className="text-blue-300 text-[5rem]"
+          />
+        </Decor>
+      )}
       <div className="justify-center flex flex-col ">
         <div className="flex text-6xl font-bold text-[#FF6FB5] hand-written">
           <h2 className="hero-line  -rotate-5">
             <BouncyView text="Hello, world!" />
           </h2>
           {!isMobile && (
-            <Decor
-              className="absolute -rotate-5 ml-[33%] -mt-20"
-              loop="bob"
-              delay={0.7}
-              duration="5s"
-            >
-              <DotShape
-                className="w-56 h-40 rounded-[4rem]"
-                dot="#FB64B6"
-                gap="16px"
-              />
-            </Decor>
+            <>
+              <Decor
+                className="absolute  top-27 font-sans font-bold"
+                loop="bounce"
+                delay={0.7}
+                duration="5s"
+              >
+                <text className="text-[#8E23F8]">
+                  {"{ "} {" }"}
+                </text>
+              </Decor>
+              <Decor
+                className="absolute -rotate-5 ml-[33%] -mt-20"
+                loop="bob"
+                delay={0.7}
+                duration="5s"
+              >
+                <DotShape
+                  className="w-56 h-40 rounded-[4rem]"
+                  dot="#FB64B6"
+                  gap="16px"
+                />
+              </Decor>
+            </>
           )}
         </div>
         <div className="text-lg md:text-3xl py-5 font-bold text-white">
@@ -64,15 +90,10 @@ function Hero2D({ isMobile }) {
               I'M ASEEL
             </h1>
             {!isMobile && (
-              <Decor
-                className="rotate-20"
-                loop="bob"
-                delay={0.9}
-                distance="12px"
-              >
+              <Decor loop="bob" delay={0.9} distance="12px">
                 <FontAwesomeIcon
-                  icon={faHashtag}
-                  className="text-blue-300 text-[8rem]"
+                  icon={faTerminal}
+                  className="text-[#5BE6A6] text-[4rem]"
                 />
               </Decor>
             )}
@@ -101,7 +122,7 @@ function Hero2D({ isMobile }) {
           </div>
         </div>
         {!isMobile && (
-          <div className="hidden md:block md:w-1/2 pb-10 pt-1.5 w-[50%] absolute right-0 z-1 pointer-events-none">
+          <div className="hidden md:block absolute top-0 bottom-6 right-0 w-1/2 z-1 pointer-events-none">
             <HeroIMage />
           </div>
         )}

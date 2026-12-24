@@ -1,6 +1,7 @@
 import {
   faAsterisk,
   faCircleNotch,
+  faCode,
   faPlus,
   faStar,
 } from "@fortawesome/free-solid-svg-icons";
@@ -12,9 +13,6 @@ import Ticks from "../shapes/Ticks";
 import Squiggle from "../shapes/Squiggle";
 import Decor from "../shapes/Decor";
 import MovingEyes from "../interactive/MovingEyes";
-
-const PERSON_IMG =
-  "https://ik.imagekit.io/sas2seqly/portfolio/portfolio%20image-v2.png";
 
 function HeroIMage() {
   return (
@@ -48,8 +46,8 @@ function HeroIMage() {
           gap="14px"
         />
       </Decor>
-      <div className="relative z-1 aspect-3/4 w-[84%] -top-6">
-        <MovingEyes src="https://ik.imagekit.io/sas2seqly/portfolio/portrait-holes.png"  upTravel={0.2} sensitivity={5}/>
+      <div className="absolute -bottom-8 left-[35%] z-1 h-[175%] aspect-3/4 -translate-x-1/2 translate-y-[24.4%]">
+        <MovingEyes src="https://ik.imagekit.io/sas2seqly/portfolio/portfolio-v3.png" />
       </div>
       <Decor
         className="absolute bottom-16 right-3 z-20 -rotate-6"
@@ -103,15 +101,7 @@ function HeroIMage() {
         delay={1.4}
         duration="3.5s"
       >
-        <Squiggle className="h-6 w-14 rotate-45" color="#FB64B6" />
-      </Decor>
-      <Decor
-        className="absolute right-22 top-1/2 z-20"
-        loop="bob"
-        delay={1.5}
-        duration="4.2s"
-      >
-        <Squiggle className="h-6 w-14 -rotate-45 " color="#fff" />
+        <FontAwesomeIcon icon={faCode} className="text-[#FB64B6] text-[5rem] -rotate-26" />
       </Decor>
     </div>
   );

@@ -2,54 +2,65 @@ import { memo, useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 const EYES = [
-  { left: 32, top: 39, w: 13, h: 9, pupil: 6 },
-  { left: 56, top: 41, w: 13, h: 9, pupil: 6 },
+  { left: 57, top: 39.7, w: 4, h: 3, pupil: 1.9 },
+  { left: 65.7, top: 40.5, w: 4.8, h: 4, pupil: 2 },
 ];
 
 const SPRING = { stiffness: 420, damping: 32, mass: 0.6 };
-const OUTLINE = 3;
 
 const clamp = (value) => Math.max(-1, Math.min(1, value));
+
+const REST_L = { x: -0.7, y: 0.8 };
+const REST_R = { x: -1, y: 0.8 };
 
 function MovingEyes({
   src,
   eyes = EYES,
   whiteColor = "#ffffff",
   pupilColor = "#141414",
-  travel = 1,
-  upTravel = 0.5,
-  sensitivity = 3,
+  travel = 1.2,
+  upTravel = 0.2,
+  sensitivity = 6,
   debug = false,
 }) {
   const box = useRef(null);
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, SPRING);
-  const y = useSpring(rawY, SPRING);
+  const rawLX = useMotionValue(0);
+  const rawLY = useMotionValue(0);
+  const rawRX = useMotionValue(0);
+  const rawRY = useMotionValue(0);
+
+  const pupils = [
+    { x: useSpring(rawLX, SPRING), y: useSpring(rawLY, SPRING) },
+    { x: useSpring(rawRX, SPRING), y: useSpring(rawRY, SPRING) },
+  ];
 
   useEffect(() => {
     const eyeLine = eyes.reduce((sum, e) => sum + e.top, 0) / eyes.length / 100;
     const eyeCenter =
       eyes.reduce((sum, e) => sum + e.left, 0) / eyes.length / 100;
 
+    const look = (left, right, r) => {
+      const move = (eye, dir, mx, my) => {
+        const reachX = (eye.w / 100) * r.width * 0.25;
+        const reachY = (eye.h / 100) * r.height * 0.25;
+
+        mx.set(dir.x * reachX * travel);
+        my.set(dir.y * reachY * travel * (dir.y < 0 ? upTravel : 1));
+      };
+
+      move(eyes[0], left, rawLX, rawLY);
+      move(eyes[1], right, rawRX, rawRY);
+    };
+
+    const rest = () => {
+      if (box.current) {
+        look(REST_L, REST_R, box.current.getBoundingClientRect());
+      }
+    };
+
     const onMove = (e) => {
       if (e.pointerType !== "mouse" || !box.current) return;
       const r = box.current.getBoundingClientRect();
-
-      const reachX = Math.min(
-        ...eyes.map(
-          (eye) => (((eye.w - eye.pupil) / 100) * r.width - OUTLINE * 2) / 2,
-        ),
-      );
-      const reachY = Math.min(
-        ...eyes.map(
-          (eye) =>
-            ((eye.h / 100) * r.height -
-              (eye.pupil / 100) * r.width -
-              OUTLINE * 2) /
-            2,
-        ),
-      );
 
       const cx = r.left + r.width * eyeCenter;
       const cy = r.top + r.height * eyeLine;
@@ -62,22 +73,20 @@ function MovingEyes({
         dy /= len;
       }
 
-      rawX.set(dx * Math.max(reachX, 0) * travel);
-      rawY.set(dy * Math.max(reachY, 0) * travel * (dy < 0 ? upTravel : 1));
+      look({ x: dx, y: dy }, { x: dx, y: dy }, r);
     };
 
-    const onLeave = () => {
-      rawX.set(0);
-      rawY.set(0);
-    };
+    const observer = new ResizeObserver(rest);
+    observer.observe(box.current);
 
     window.addEventListener("pointermove", onMove);
-    document.documentElement.addEventListener("pointerleave", onLeave);
+    document.documentElement.addEventListener("pointerleave", rest);
     return () => {
+      observer.disconnect();
       window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeEventListener("pointerleave", rest);
     };
-  }, [eyes, travel, upTravel, sensitivity, rawX, rawY]);
+  }, [eyes, travel, upTravel, sensitivity, rawLX, rawLY, rawRX, rawRY]);
 
   return (
     <div ref={box} className="relative h-full w-full">
@@ -97,14 +106,25 @@ function MovingEyes({
           }}
         >
           <motion.div
-            className="absolute left-1/2 top-1/2 aspect-square rounded-full outline-3 outline-amber-950"
+            className="absolute right-1/5 top-1/2 aspect-square rounded-full"
             style={{
               width: `${(eye.pupil / eye.w) * 100}%`,
               marginLeft: `${-(eye.pupil / eye.w) * 50}%`,
               marginTop: `${-(eye.pupil / eye.w) * 50}%`,
               backgroundColor: pupilColor,
-              x,
-              y,
+              x: pupils[i].x,
+              y: pupils[i].y,
+            }}
+          />
+          <motion.div
+            className="absolute right-1/5 top-1/2 aspect-square rounded-full"
+            style={{
+              width: `${(eye.pupil / eye.w) * 40}%`,
+              marginRight: `${i % 2 == 0 ? -(eye.pupil / eye.w) * 7 : -(eye.pupil / eye.w) * 6}%`,
+              marginTop: `${-(eye.pupil / eye.w) * 40}%`,
+              backgroundColor: whiteColor,
+              x: pupils[i].x,
+              y: pupils[i].y,
             }}
           />
         </div>
