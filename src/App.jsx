@@ -16,6 +16,7 @@ import Decor from "./components/shapes/Decor";
 import TechStacks from "./components/2D items/TechStacks";
 import Process2D from "./components/2D items/Process";
 import Arrow from "./components/shapes/Arrow";
+import Certificates from "./pages/2D/Certificates";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,48 +84,12 @@ function App() {
     <main className="overflow-x-clip main-bg">
       <Navbar isMobile={isMobile} />
       <Hero2D isMobile={isMobile} />
-      {/* <div
+      <div
         className={`relative z-10 select-none ${isMobile ? "scale-50" : "scale-100"}`}
-        ref={badgeWrap}
       >
-        <svg
-          ref={badge}
-          viewBox="0 0 150 150"
-          xmlns="http://www.w3.org/2000/svg"
-          overflow="visible"
-          className="absolute -left-45 -top-10 -translate-y-1/2 -rotate-12 z-30 w-44 md:w-56 md:-left-10"
-        >
-          <polygon
-            points="125,45 141.82323793166384,62.21482129121056 165,55.7179676972449 170.9619407771256,79.03805922287441 194.28203230275508,85 187.78517870878943,108.17676206833615 205,125 187.78517870878943,141.82323793166384 194.2820323027551,165 170.9619407771256,170.9619407771256 165.00000000000003,194.28203230275508 141.82323793166387,187.78517870878943 125,205 108.17676206833617,187.78517870878943 85.00000000000001,194.2820323027551 79.03805922287444,170.96194077712562 55.717967697244916,165.00000000000003 62.214821291210576,141.8232379316639 45,125.00000000000001 62.214821291210555,108.17676206833617 55.71796769724487,85.00000000000006 79.03805922287441,79.03805922287441 84.99999999999997,55.717967697244916 108.1767620683361,62.214821291210576"
-            className="fill-[#5BE6A6] stroke-black"
-            strokeWidth="2"
-            transform="translate(0 0) rotate(0 125 125) scale(1)"
-          />
-          <text
-            x="125"
-            y="127"
-            textAnchor="middle"
-            className="sedgwick-ave-regular fill-black rot"
-            fontSize="30"
-            fontWeight="900"
-          >
-            100%
-          </text>
-          <text
-            x="125"
-            y="156"
-            textAnchor="middle"
-            className="sedgwick-ave-regular fill-black"
-            fontSize="26"
-            fontWeight="900"
-          >
-            HUMAN
-          </text>
-        </svg>
-
         {!isMobile && (
           <Decor
-            className="absolute -rotate-10 -right-10 bottom-5 z-20 scale-70 md:scale-100"
+            className="absolute -rotate-10 -right-5 -bottom-35 z-20 scale-70 md:scale-100"
             loop="bounce"
             delay={1}
             duration="5s"
@@ -135,7 +100,53 @@ function App() {
             />
           </Decor>
         )}
-      </div> */}
+      </div>
+
+      <div className="mx-10 mb-5 border-2 border-gray-600 rounded-4xl bg-[#8E23F8] items-center flex justify-evenly relative">
+        About ME
+      </div>
+      <div className="mx-10 my-5 border-2 border-gray-600 rounded-4xl bg-[#05050a]  ">
+        <Certificates />
+      </div>
+      <div
+        className={`relative z-10 select-none ${isMobile ? "scale-50" : "scale-70"}`}
+        ref={badgeWrap}
+      >
+        <svg
+          ref={badge}
+          viewBox="0 0 150 150"
+          xmlns="http://www.w3.org/2000/svg"
+          overflow="visible"
+          className="absolute -left-95 -top-40 -translate-y-1/2 -rotate-12 z-30 w-44 md:w-56 "
+        >
+          <polygon
+            points="125,45 141.82323793166384,62.21482129121056 165,55.7179676972449 170.9619407771256,79.03805922287441 194.28203230275508,85 187.78517870878943,108.17676206833615 205,125 187.78517870878943,141.82323793166384 194.2820323027551,165 170.9619407771256,170.9619407771256 165.00000000000003,194.28203230275508 141.82323793166387,187.78517870878943 125,205 108.17676206833617,187.78517870878943 85.00000000000001,194.2820323027551 79.03805922287444,170.96194077712562 55.717967697244916,165.00000000000003 62.214821291210576,141.8232379316639 45,125.00000000000001 62.214821291210555,108.17676206833617 55.71796769724487,85.00000000000006 79.03805922287441,79.03805922287441 84.99999999999997,55.717967697244916 108.1767620683361,62.214821291210576"
+            className="fill-[#5BE6A6] stroke-black"
+            strokeWidth="2"
+            transform="translate(0 0) rotate(0 125 125) scale(1)"
+          />
+          <text
+            x="100"
+            y="140"
+            textAnchor="middle"
+            className="sedgwick-ave-regular fill-black -rotate-12"
+            fontSize="30"
+            fontWeight="900"
+          >
+            100%
+          </text>
+          <text
+            x="100"
+            y="170"
+            textAnchor="middle"
+            className="sedgwick-ave-regular fill-black -rotate-12"
+            fontSize="26"
+            fontWeight="900"
+          >
+            HUMAN
+          </text>
+        </svg>
+      </div>
       <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly relative">
         <Services2D isMobile={isMobile} />
         <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
