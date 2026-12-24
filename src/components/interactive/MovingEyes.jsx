@@ -11,7 +11,7 @@ const SPRING = { stiffness: 420, damping: 32, mass: 0.6 };
 const clamp = (value) => Math.max(-1, Math.min(1, value));
 
 const REST_L = { x: -0.7, y: 0.8 };
-const REST_R = { x: -1, y: 0.8 };
+const REST_R = { x: -0.9, y: 0.8 };
 
 function MovingEyes({
   src,
@@ -40,16 +40,16 @@ function MovingEyes({
       eyes.reduce((sum, e) => sum + e.left, 0) / eyes.length / 100;
 
     const look = (left, right, r) => {
-      const move = (eye, dir, mx, my) => {
-        const reachX = (eye.w / 100) * r.width * 0.25;
-        const reachY = (eye.h / 100) * r.height * 0.25;
+      const move = (eye, dir, mx, my, factorX, factorY) => {
+        const reachX = (eye.w / 100) * r.width * factorX;
+        const reachY = (eye.h / 100) * r.height * factorY;
 
         mx.set(dir.x * reachX * travel);
         my.set(dir.y * reachY * travel * (dir.y < 0 ? upTravel : 1));
       };
 
-      move(eyes[0], left, rawLX, rawLY);
-      move(eyes[1], right, rawRX, rawRY);
+      move(eyes[0], left, rawLX, rawLY, 0.25, 0.25);
+      move(eyes[1], right, rawRX, rawRY, 0.35, 0.25);
     };
 
     const rest = () => {
