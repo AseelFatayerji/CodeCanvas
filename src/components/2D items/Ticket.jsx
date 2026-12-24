@@ -38,8 +38,8 @@ export default function CertificateTicket({
       </div>
 
       <div className="relative flex w-20 shrink-0 flex-col items-center justify-between border-l-[3px] border-dashed border-black px-2 py-4">
-        <span aria-hidden="true" className={`${notch} top-[-2px] -translate-y-1/2`} />
-        <span aria-hidden="true" className={`${notch} bottom-[-2px] translate-y-1/2`} />
+        <span aria-hidden="true" className={`${notch} -top-0.5 -translate-y-1/2`} />
+        <span aria-hidden="true" className={`${notch} -bottom-0.5 translate-y-1/2`} />
 
         <p className="font-['Bungee',sans-serif] text-sm">{year}</p>
 

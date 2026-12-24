@@ -10,22 +10,29 @@ import { motion } from "framer-motion";
 import DotShape from "../shapes/DotShape";
 import TerminalBadge from "../shapes/TerminalBadge";
 import Ticks from "../shapes/Ticks";
-import Squiggle from "../shapes/Squiggle";
 import Decor from "../shapes/Decor";
 import MovingEyes from "../interactive/MovingEyes";
 
 function HeroIMage() {
   return (
     <div className="relative flex h-full min-h-112 w-full items-center justify-center">
-      <motion.div
-        className="absolute h-[89%] w-[85%] -rotate-8 rounded-[58%_42%_46%_54%/48%_52%_48%_52%] bg-[#8E23F8]"
+      <motion.svg
+        viewBox="0 0 200 200"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="absolute h-[92%] w-[90%] -rotate-8 overflow-visible fill-[#8E23F8]"
         initial={{ scale: 0.05, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{
           scale: { type: "spring", stiffness: 120, damping: 14 },
           opacity: { duration: 0.3 },
         }}
-      />
+      >
+        <path d="M112 8 C141 6 152 34 172 48 C194 64 200 88 188 110 C177 130 188 154 168 173 C148 192 124 176 101 184 C76 193 50 199 32 180 C15 162 27 138 14 117 C0 94 4 66 26 53 C47 41 46 22 66 14 C81 8 95 9 112 8 Z" />
+        <circle cx="186" cy="24" r="7" />
+        <circle cx="197" cy="42" r="3" />
+        <circle cx="10" cy="180" r="5" />
+      </motion.svg>
       <Decor
         className="absolute rotate-45 right-25 top-25"
         loop="bob"
@@ -88,12 +95,12 @@ function HeroIMage() {
         <Ticks className="h-16 w-16 rotate-270" color="#2F6BFF" />
       </Decor>
       <Decor
-        className="absolute right-22 top-[58%] z-20"
-        loop="bounce"
+        className="absolute left-26 top-[58%] z-20"
+        loop="bob"
         delay={1.3}
         duration="2.8s"
       >
-        <Ticks className="h-12 w-12" color="#75fffd" />
+        <Ticks className="size-12 -rotate-45" color="#75fffd" />
       </Decor>
       <Decor
         className="absolute right-12  top-56 z-20"
@@ -101,7 +108,10 @@ function HeroIMage() {
         delay={1.4}
         duration="3.5s"
       >
-        <FontAwesomeIcon icon={faCode} className="text-[#FB64B6] text-[5rem] -rotate-26" />
+        <FontAwesomeIcon
+          icon={faCode}
+          className="text-[#FB64B6] text-[5rem] -rotate-26"
+        />
       </Decor>
     </div>
   );

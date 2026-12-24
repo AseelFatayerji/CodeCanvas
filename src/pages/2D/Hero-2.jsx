@@ -12,6 +12,7 @@ import DotShape from "../../components/shapes/DotShape";
 import Decor from "../../components/shapes/Decor";
 import BouncyView from "../../components/interactive/BouncyText";
 import HeroIMage from "../../components/2D items/HeroImage";
+import { CornerBlob } from "../../components/shapes/Blobs";
 
 const TEXT_SHADOW = "[text-shadow:0.06em_0.06em_0_#FB64B6]";
 
@@ -37,6 +38,9 @@ function Hero2D({ isMobile }) {
       ref={root}
       className="relative overflow-x-clip pl-5 pt-10 flex h-screen w-screen md:pl-10"
     >
+      <div className="absolute top-0 left-0 z-0 h-full w-full overflow-hidden">
+        <CornerBlob className="h-auto w-1/4 text-[#5BE6A6]" />
+      </div>
       {!isMobile && (
         <Decor
           className="absolute -rotate-5 ml-[33%]  bottom-10"
@@ -52,7 +56,7 @@ function Hero2D({ isMobile }) {
       )}
       <div className="justify-center flex flex-col ">
         <div className="flex text-6xl font-bold text-[#FF6FB5] hand-written">
-          <h2 className="hero-line  -rotate-5">
+          <h2 className="hero-line  -rotate-5 ml-25 mt-15">
             <BouncyView text="Hello, world!" />
           </h2>
           {!isMobile && (

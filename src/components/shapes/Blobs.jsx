@@ -1,0 +1,63 @@
+function Shape({ viewBox = "0 0 200 200", className = "", children }) {
+  return (
+    <svg
+      viewBox={viewBox}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={`overflow-visible fill-current ${className}`}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function SplashBlob({ className }) {
+  return (
+    <Shape className={className}>
+      <path d="M100 30 C120 30 128 4 150 12 C172 22 148 48 164 64 C180 80 200 74 196 100 C192 124 164 110 154 134 C146 156 172 178 148 188 C124 198 120 162 96 164 C72 166 60 196 40 182 C20 166 50 144 40 122 C30 102 2 112 4 86 C8 60 42 76 56 58 C70 40 50 14 72 10 C90 8 84 30 100 30 Z" />
+      <circle cx="184" cy="34" r="8" />
+      <circle cx="16" cy="150" r="6" />
+      <circle cx="28" cy="164" r="3" />
+    </Shape>
+  );
+}
+
+export function PuddleBlob({ className }) {
+  return (
+    <Shape className={className}>
+      <path d="M58 42 C86 26 108 58 138 46 C170 32 198 58 192 92 C186 122 156 112 146 138 C136 168 104 180 78 164 C56 150 66 126 38 118 C10 110 0 88 12 66 C22 46 40 52 58 42 Z" />
+    </Shape>
+  );
+}
+
+export function CornerBlob({ className }) {
+  return (
+    <Shape className={className}>
+      <path d="M0 0 L190 0 C196 28 168 44 142 42 C112 40 100 58 104 84 C108 114 82 128 58 122 C32 116 20 134 24 158 C28 180 16 196 0 198 Z" />
+      <circle cx="132" cy="84" r="9" />
+      <circle cx="52" cy="160" r="5" />
+    </Shape>
+  );
+}
+
+export function Ribbon({ className }) {
+  return (
+    <Shape viewBox="0 0 300 120" className={className}>
+      <path d="M4 58 C50 8 100 10 150 40 C200 70 245 68 296 18 L280 50 L298 68 C245 118 195 112 145 82 C100 54 55 56 8 108 L22 78 Z" />
+    </Shape>
+  );
+}
+
+export function Squiggle({ className }) {
+  return (
+    <Shape viewBox="0 0 300 80" className={className}>
+      <path
+        d="M8 50 C38 8 68 8 98 40 C128 72 158 72 188 40 C218 8 252 12 292 42"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="14"
+        strokeLinecap="round"
+      />
+    </Shape>
+  );
+}
