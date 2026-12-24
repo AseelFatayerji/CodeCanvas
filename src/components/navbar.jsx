@@ -42,7 +42,7 @@ function NavLinks({ isMobile }) {
 function Navbar({ isMobile }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#141414]/40 text-white py-4 md:px-8 px-4 select-none border-b-4 border-black">
+    <header className="fixed fredoka top-0 left-0 w-full z-50 bg-[#141414]/40 text-white py-4 md:px-8 px-4 select-none border-b-4 border-black">
       <div className="flex justify-between items-center">
         <nav>
           <NavLink

@@ -43,7 +43,7 @@ function Services2D() {
               <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-black transition-transform group-hover:-rotate-12">
                 <FontAwesomeIcon icon={service.icon} className="text-3xl text-white" />
               </span>
-              <span className="text-xl md:text-2xl font-extrabold font-sans">{service.name}</span>
+              <span className="text-xl md:text-2xl font-extrabold fredoka">{service.name}</span>
             </button>
             {open === service.cmd && (
               <div className="mt-2 rounded-lg border-[3px] border-black bg-[#141414] p-3 font-mono text-sm text-white shadow-[5px_5px_0_#000]">

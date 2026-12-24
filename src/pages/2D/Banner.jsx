@@ -5,12 +5,12 @@ function Banner({ isMobile }) {
   const medium = useMediaQuery({ query: "(min-height: 750px)" });
 
   return (
-    <div className="w-full flex p-12 justify-between select-none ">
+    <div className="w-full flex p-12 justify-between select-none fredoka">
       {isMobile ? (
         <>
           <div className="flex">
             <div className=" text-black">
-              <h6 className="capitalize font-bold">
+              <h6 className="capitalize font-bold ">
                 Your browser can do so much more!
               </h6>
               <h2 className="text-3xl font-black">

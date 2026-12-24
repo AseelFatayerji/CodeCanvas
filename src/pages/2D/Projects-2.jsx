@@ -1,119 +1,161 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { useRef, useState } from "react";
+import axios from "axios";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
+import Project2D from "../../components/2D items/Project-2";
+import {
+  faBookAtlas,
+  faBurger,
+  faCloudSun,
+  faMoneyBill,
+} from "@fortawesome/free-solid-svg-icons";
+import Ticks from "../../components/shapes/Ticks";
+import Arrow from "../../components/shapes/Arrow";
+import Decor from "../../components/shapes/Decor";
 
-export default function Project2D({
-  name,
-  disc,
-  demo,
-  link,
-  icon,
-  tags = [],
-  color = "#a66bff",
-  image,
-}) {
-  const [failed, setFailed] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
-  const zoom = useRef(null);
-  const preview =
-    image ??
-    (demo?.startsWith("http")
-      ? `https://api.microlink.io/?url=${encodeURIComponent(demo)}&screenshot=true&meta=false&embed=screenshot.url`
-      : null);
+gsap.registerPlugin(ScrollTrigger);
+
+const EXCLUDED = ["CodeCanvas", "Hotel Comission"];
+
+function Projects2D({ isMobile }) {
+  const [prjs, setPrjs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const grid = useRef(null);
+  const username = "AseelFatayerji";
+  const icons = [faBurger, faCloudSun, faBookAtlas];
+  const colors = ["#A66BFF", "#8EC5FF", "#5BE6A6"];
+
+  useEffect(() => {
+    axios
+      .get(`https://api.github.com/users/${username}/repos?type=public`)
+      .then((res) => {
+        setPrjs(
+          res.data
+            .map((repo) => ({
+              name: repo.name.replace(/-/g, " "),
+              repo: repo.name,
+              link: repo.html_url,
+              disc: repo.description,
+              demo: "https://aseelfatayerji.github.io/" + repo.name,
+            }))
+            .filter((project) => !EXCLUDED.includes(project.name)),
+        );
+      })
+      .catch((err) => console.error("Error fetching repos:", err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  useLayoutEffect(() => {
+    if (loading) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".project-card");
+      if (!cards.length) return;
+
+      const box = grid.current.getBoundingClientRect();
+      const centerX = box.left + box.width / 2;
+      const topY = cards[0].getBoundingClientRect().top;
+
+      cards.forEach((card) => {
+        const r = card.getBoundingClientRect();
+        gsap.set(card, {
+          x: centerX - (r.left + r.width / 2),
+          y: topY - r.top,
+          rotation: gsap.utils.random(-12, 12),
+          scale: 0.92,
+        });
+      });
+
+      gsap.to(cards, {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        duration: 1,
+        ease: "power3.out",
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: grid.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, grid);
+
+    return () => ctx.revert();
+  }, [loading]);
 
   return (
-    <article
-      className={`group flex ${collapsed ? "h-auto" : "h-full"} w-full select-none flex-col overflow-hidden rounded-3xl
-        border-[3px] border-[#111] bg-white text-[#111]
-        shadow-[6px_6px_0_var(--card-shadow,#111)]
-        font-['Space_Grotesk',system-ui,sans-serif]`}
-    >
+    <section id="Projects" className=" text-black">
+      <div className="relative ">
+        {!isMobile && (
+          <>
+            <motion.h2
+              className="font-bold text-3xl pl-10 select-none md:text-5xl md:block hidden"
+              initial={{ x: -200, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              SELECTED WORK
+            </motion.h2>
+          </>
+        )}
+
+      </div>
+
       <div
-        className={`relative grid ${collapsed ? "h-12" : "h-36"} shrink-0 place-items-center overflow-hidden border-b-[3px] border-[#111]`}
-        style={{ backgroundColor: color }}
+        ref={grid}
+        className="grid grid-flow-col auto-cols-[minmax(14rem,1fr)] gap-5 overflow-x-auto px-6 pt-4 pb-6 md:px-10"
       >
-        <FontAwesomeIcon icon={icon} aria-hidden="true" className="text-5xl" />
-        {preview && !failed && (
-          <img
-            src={preview}
-            alt={`Preview of ${name}`}
-            loading="lazy"
-            onError={() => setFailed(true)}
-            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
-          />
-        )}
-        <span className="absolute left-3 top-3 flex gap-1.5 rounded-full bg-white/90 p-1.5">
-          {[
-            ["#FF5F57", "Restore", () => setCollapsed(false)],
-            ["#FEBC2E", "Minimize", () => setCollapsed(true)],
-            ["#28C840", "Enlarge", () => zoom.current.showModal()],
-          ].map(([dot, label, action]) => (
-            <button
-              key={label}
-              type="button"
-              onClick={action}
-              aria-label={`${label} ${name}`}
-              title={label}
-              className="h-4 w-4 cursor-pointer rounded-full border-2 border-[#111] hover:scale-125"
-              style={{ backgroundColor: dot }}
+        {prjs.map((project, index) => (
+          <div className="project-card mt-5" key={project.name}>
+            <Project2D
+              name={project.name}
+              repo={project.repo}
+              link={project.link}
+              disc={project.disc}
+              demo={project.demo}
+              color={colors[index % colors.length]}
+              icon={icons[index % icons.length]}
             />
-          ))}
-        </span>
+          </div>
+        ))}
+        {/* <div className="project-card">
+          <Project2D
+            name={"Beadazzle Studio"}
+            repo={"//"}
+            link={"//"}
+            disc={
+              "A fully functional e-commerce website for a handmade bead charm business, built with React, Tailwind CSS, and Firebase."
+            }
+            demo={"//"}
+            icon={faMoneyBill}
+          />
+        </div> */}
       </div>
-      <div className={`${collapsed ? "hidden" : "flex"} flex-1 flex-col gap-1 p-4`}>
-
-        <h3 className="font-['Bungee',sans-serif] text-lg uppercase leading-tight">
-          {name}
-        </h3>
-
-        <p className="text-sm font-medium leading-snug text-pretty line-clamp-4">{disc}</p>
-
-        {tags.length > 0 && (
-          <ul className="mt-1 flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border-2 border-[#111] bg-[#2ec4b6] px-3 text-sm font-bold"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-auto flex flex-wrap gap-3 pt-4 pb-1 text-sm">
-          <a
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-            style={{ backgroundColor: color }}
+      {isMobile && (
+        <motion.div
+          className="w-full py-2 text-center overflow-hidden"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+        >
+          <motion.h2
+            className="font-bold text-4xl select-none w-full text-white [text-shadow:0.05em_0.05em_0_#000]"
+            variants={{
+              hidden: { x: -200, opacity: 0 },
+              show: { x: 0, opacity: 1 },
+            }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            Demo
-          </a>
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn bg-white"
-          >
-            Code
-          </a>
-        </div>
-      </div>
-      {collapsed && (
-        <p className="truncate p-3 font-['Bungee',sans-serif] text-sm uppercase">{name}</p>
+            SELECTED WORK
+          </motion.h2>
+        </motion.div>
       )}
-      <dialog
-        ref={zoom}
-        onClick={() => zoom.current.close()}
-        className="m-auto max-w-[90vw] rounded-2xl border-[3px] border-black bg-white p-3 backdrop:bg-black/80"
-      >
-        {preview && !failed ? (
-          <img src={preview} alt={`Preview of ${name}`} className="max-h-[80vh]" />
-        ) : (
-          <p className="p-8 font-bold">No preview yet</p>
-        )}
-      </dialog>
-    </article>
+    </section>
   );
 }
+
+export default memo(Projects2D);

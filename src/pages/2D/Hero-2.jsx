@@ -56,7 +56,7 @@ function Hero2D({ isMobile }) {
       )}
       <div className="justify-center flex flex-col ">
         <div className="flex text-6xl font-bold text-[#FF6FB5] hand-written">
-          <h2 className="hero-line  -rotate-5 ml-25 mt-15">
+          <h2 className="hero-line  -rotate-5 ml-25 mt-35">
             <BouncyView text="Hello, world!" />
           </h2>
           {!isMobile && (
@@ -72,7 +72,7 @@ function Hero2D({ isMobile }) {
                 </text>
               </Decor>
               <Decor
-                className="absolute -rotate-5 ml-[33%] -mt-20"
+                className="absolute -rotate-5 ml-[33%] mt-10"
                 loop="bob"
                 delay={0.7}
                 duration="5s"
@@ -86,18 +86,18 @@ function Hero2D({ isMobile }) {
             </>
           )}
         </div>
-        <div className="text-lg md:text-3xl py-5 font-bold text-white">
-          <div className="flex pl-6 md:pl-0 md:flex-row md:gap-3 w-full ">
+        <div className="text-lg md:text-4xl py-3 font-bold text-white">
+          <div className="flex pl-6 md:pl-10 md:flex-row md:gap-3 w-full ">
             <h1
               className={`hero-line text-6xl select-none text-center md:text-left ${TEXT_SHADOW}`}
             >
               I'M ASEEL
             </h1>
             {!isMobile && (
-              <Decor loop="bob" delay={0.9} distance="12px">
+              <Decor loop="bob" delay={0.9} distance="12px" className="mt-10">
                 <FontAwesomeIcon
                   icon={faTerminal}
-                  className="text-[#5BE6A6] text-[4rem]"
+                  className="text-[#5BE6A6] text-[4rem] "
                 />
               </Decor>
             )}
@@ -105,7 +105,7 @@ function Hero2D({ isMobile }) {
           <h1
             className={`hero-line relative z-20 pointer-events-none text-pretty select-none -mt-3 text-center md:text-left ${TEXT_SHADOW}`}
           >
-            A SOFTWARE DEV
+            SOFTWARE DEV
           </h1>
         </div>
         <div className="flex flex-col mt-15  md:flex-row">

@@ -20,7 +20,7 @@ function HeroIMage() {
         viewBox="0 0 200 200"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="absolute h-[92%] w-[90%] -rotate-8 overflow-visible fill-[#8E23F8]"
+        className="absolute h-[92%] w-[90%] left-20 -rotate-8 overflow-visible fill-[#8E23F8]"
         initial={{ scale: 0.05, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{
@@ -53,7 +53,7 @@ function HeroIMage() {
           gap="14px"
         />
       </Decor>
-      <div className="absolute -bottom-8 left-[35%] z-1 h-[175%] aspect-3/4 -translate-x-1/2 translate-y-[24.4%]">
+      <div className="absolute -bottom-8 left-[46%] z-1 h-[175%] aspect-3/4 -translate-x-1/2 translate-y-[24.4%]">
         <MovingEyes src="https://ik.imagekit.io/sas2seqly/portfolio/portfolio-v3.png" />
       </div>
       <Decor
@@ -88,14 +88,14 @@ function HeroIMage() {
         <FontAwesomeIcon icon={faAsterisk} className="text-3xl text-white" />
       </Decor>
       <Decor
-        className="absolute left-[25%]  top-[20%] z-20"
+        className="absolute left-[25%] top-[20%] z-20"
         loop="bounce"
         delay={1.2}
       >
         <Ticks className="h-16 w-16 rotate-270" color="#2F6BFF" />
       </Decor>
       <Decor
-        className="absolute left-26 top-[58%] z-20"
+        className="absolute left-46 top-[58%] z-20"
         loop="bob"
         delay={1.3}
         duration="2.8s"

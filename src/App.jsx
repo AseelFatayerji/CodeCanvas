@@ -17,6 +17,7 @@ import TechStacks from "./components/2D items/TechStacks";
 import Process2D from "./components/2D items/Process";
 import Arrow from "./components/shapes/Arrow";
 import Certificates from "./pages/2D/Certificates";
+import { Ribbon } from "./components/shapes/Blobs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -105,11 +106,17 @@ function App() {
       <div className="mx-10 mb-5 border-2 border-gray-600 rounded-4xl bg-[#8E23F8] items-center flex justify-evenly relative">
         About ME
       </div>
-      <div className="mx-10 my-5 border-2 border-gray-600 rounded-4xl bg-[#05050a]  ">
-        <Certificates />
+
+      <div className="relative z-1">
+        <div className="absolute -top-30 -left-20  h-2/3 w-2/3  -z-2">
+          <Ribbon className="text-blue-300" />
+        </div>
+        <div className="z-3">
+          <Certificates />
+        </div>
       </div>
       <div
-        className={`relative z-10 select-none ${isMobile ? "scale-50" : "scale-70"}`}
+        className={`relative z-10 select-none fredoka ${isMobile ? "scale-50" : "scale-70"}`}
         ref={badgeWrap}
       >
         <svg
@@ -147,7 +154,7 @@ function App() {
           </text>
         </svg>
       </div>
-      <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly relative">
+      <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly gap-2 relative z-3">
         <Services2D isMobile={isMobile} />
         <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
         <Projects2D isMobile={isMobile} />
@@ -160,7 +167,7 @@ function App() {
           delay={0.8}
           duration="4.5s"
         >
-          <div className="relative flex flex-col items-center justify-center gap-2">
+          <div className="relative space-grotesk  flex flex-col items-center justify-center gap-2">
             <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
               A Few Projects
             </h3>

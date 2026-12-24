@@ -106,24 +106,24 @@ function Contact2D({ isMobile }) {
                 SOMETHING GREAT!
               </motion.h2>
             </div>
-            <div>
+            <div className="fredoka">
               <motion.p
                 variants={rise}
-                className=" text-pretty select-none px-2 text-xs md:text-sm"
+                className=" text-pretty select-none px-2 text-sm md:text-2xl"
               >
                 Have a project in mind? Let's bring your ideas to life.
               </motion.p>
-              <ul className="space-y-3 py-4 md:pt-10">
+              <ul className="space-y-3 py-4 md:pt-10 space-grotesk">
                 {SOCIALS.map((item) => (
                   <motion.li
                     variants={rise}
                     key={item.label}
                     className="flex items-center gap-3"
                   >
-                    <span className="shadow-[3px_3px_0_#fff] flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-[#FF6FB5] text-black">
+                    <span className="shadow-[3px_3px_0_#fff] flex size-10 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-[#FF6FB5] text-black">
                       <FontAwesomeIcon
                         icon={item.icon}
-                        className="text-xs md:text-sm"
+                        className="text-basse font-normal md:text-lg"
                       />
                     </span>
                     {item.href ? (
@@ -131,12 +131,12 @@ function Contact2D({ isMobile }) {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs md:text-sm  hover:underline"
+                        className="text-basse font-normal md:text-lg  hover:underline"
                       >
                         {item.label}
                       </a>
                     ) : (
-                      <span className="text-xs md:text-sm ">{item.label}</span>
+                      <span className="text-basse font-normal md:text-lg ">{item.label}</span>
                     )}
                   </motion.li>
                 ))}
@@ -145,7 +145,7 @@ function Contact2D({ isMobile }) {
           </div>
         </div>
 
-        <div className="bg-blue-300 h-fit rounded-r-3xl text-[#141414] px-8 py-7 md:w-[45%] md:pl-[10%] md:pr-16 md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+        <div className="bg-blue-300 fredoka h-fit rounded-r-3xl text-[#141414] px-8 py-7 md:w-[45%] md:pl-[10%] md:pr-16 md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
           <form className="w-full flex flex-col space-y-5" onSubmit={onSubmit}>
             <motion.span
               variants={rise}

@@ -49,7 +49,7 @@ export default function Project2D({
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="font-['Bungee',sans-serif] text-lg uppercase leading-tight">
+        <h3 className="font-extrabold text-lg uppercase leading-tight ">
           {name}
         </h3>
 

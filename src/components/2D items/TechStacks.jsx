@@ -70,7 +70,7 @@ function TechStacks({ isMobile }) {
       >
         <motion.div
           variants={slideIn}
-          className=" flex p-5 items-center justify-start gap-3 md:gap-5 -rotate-3 text-3xl md:text-5xl hand-written"
+          className=" flex p-4 items-center justify-start gap-4 pt-8 -rotate-3 text-3xl md:text-[2.5rem]"
         >
           <span>Tech Stacks</span>
 

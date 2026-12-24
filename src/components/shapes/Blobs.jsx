@@ -42,8 +42,18 @@ export function CornerBlob({ className }) {
 
 export function Ribbon({ className }) {
   return (
-    <Shape viewBox="0 0 300 120" className={className}>
-      <path d="M4 58 C50 8 100 10 150 40 C200 70 245 68 296 18 L280 50 L298 68 C245 118 195 112 145 82 C100 54 55 56 8 108 L22 78 Z" />
+    <Shape viewBox="0 0 300 200" className={className}>
+      <path d="M0 8 C22 4 40 18 44 44 C48 68 58 82 80 80 C102 78 100 58 122 58 C146 58 146 92 170 108 C194 124 214 112 240 128 C262 142 270 166 300 200 L0 200 Z" />
+      <circle cx="94" cy="32" r="11" />
+      <circle cx="72" cy="14" r="4" />
+      <circle cx="222" cy="86" r="10" />
+      <circle cx="250" cy="104" r="3" />
+      <g className="fill-black/40">
+        <circle cx="24" cy="70" r="2.5" />
+        <circle cx="36" cy="92" r="1.5" />
+        <circle cx="18" cy="108" r="1.5" />
+        <circle cx="132" cy="86" r="2" />
+      </g>
     </Shape>
   );
 }

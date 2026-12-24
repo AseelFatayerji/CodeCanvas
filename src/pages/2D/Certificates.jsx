@@ -3,6 +3,7 @@ import CertificateTicket from "../../components/2D items/Ticket";
 import Decor from "../../components/shapes/Decor";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAward } from "@fortawesome/free-solid-svg-icons";
+import { Ribbon } from "../../components/shapes/Blobs";
 
 function Certificates() {
   const [showAll, setShowAll] = useState(false);
@@ -54,8 +55,8 @@ function Certificates() {
   }, [selected]);
 
   return (
-    <div className="p-5">
-      <div className=" p-5 flex justify-between">
+    <div className="mx-10 my-5 border-2 border-gray-600 rounded-4xl bg-[#05050a]  z-2">
+      <div className=" p-10 flex justify-between">
         <h1 className="text-5xl">Proof I Did The Work</h1>
         <Decor loop="bounce" delay={1.3} duration="2.8s">
           <FontAwesomeIcon icon={faAward} className="text-5xl rotate-5" />
