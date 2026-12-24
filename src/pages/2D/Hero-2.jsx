@@ -38,7 +38,7 @@ function Hero2D({ isMobile }) {
       ref={root}
       className="relative overflow-x-clip pl-5 pt-10 flex h-screen w-screen md:pl-10"
     >
-      <div className="absolute top-0 left-0 z-0 h-full w-full overflow-hidden">
+      <div className="pointer-events-none absolute top-0 left-0 z-0 h-full w-full overflow-hidden">
         <CornerBlob className="h-auto w-1/4 text-[#5BE6A6]" />
       </div>
       {!isMobile && (
@@ -119,7 +119,7 @@ function Hero2D({ isMobile }) {
           </div>
           <div className="flex items-center justify-end mr-5 mt-18 gap-2 p-3 text-white border-2 border-white bg-[#05050a] rounded-xl anim-bob md:justify-start md:ml-6">
             <FontAwesomeIcon icon={faEarthAsia} className="text-4xl" />
-            <div className="text-xs select-none">
+            <div className="text-xs select-none space-grotesk">
               <h4>Based in Lebanon </h4>
               <h4>Working World Wide</h4>
             </div>

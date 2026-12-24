@@ -9,6 +9,7 @@ const photo = (id) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=140&h=140&fit=crop&auto=format`;
 
 const INK = "border-[3px] border-[oklch(0.16_0.02_60)]";
+const COLORS = ["#FF6FB5", "#5BE6A6", "#B77BFF", "#FFFFFF"];
 
 function Testimonials() {
   const [REVIEWS, setReviews] = useState([]);
@@ -34,7 +35,6 @@ function Testimonials() {
         params: { limit: 100 },
       });
       const items = res.data.data?.items ?? [];
-      console.log("Fetched reviews:", items);
       setAvg(
         items
           .filter((t) => t.status !== "demo")
@@ -52,7 +52,7 @@ function Testimonials() {
             avatar: t.authorAvatar,
             tag: t.tags?.[0] ?? "Software",
             img: t.authorAvatar?.split("/").pop()?.split("?")[0],
-            hue: [95, 200, 320, 45][i % 4],
+            color: COLORS[i % COLORS.length],
           })),
       );
     }
@@ -66,9 +66,9 @@ function Testimonials() {
   }, []);
 
   return (
-    <div className="overflow-hidden relative rounded-4xl border-2 border-gray-600 bg-blue-300 z-1">
+    <div className="overflow-hidden relative rounded-4xl border-2 border-gray-600 bg-[#FFD84D] z-1 mx-10">
       <div className="absolute -top-10 -left-40 -z-4">
-        <SplashBlob className={"w-[200%] text-blue-500"} />
+        <SplashBlob className={"w-[200%] text-[#FFC53D]"} />
       </div>
       <section
         aria-label="Neo-brutalist review card demo"
@@ -102,7 +102,7 @@ function Testimonials() {
                   duration: 0.55,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                style={{ backgroundColor: `oklch(0.9 0.14 ${r.hue})` }}
+                style={{ backgroundColor: r.color }}
                 className={`${INK}  w-72 shrink-0  relative grid cursor-pointer content-start gap-3.5 rounded-[14px] px-5 pb-6 my-4 pt-5.5 shadow-[6px_6px_0_oklch(0.16_0.02_60)] transition-[translate,box-shadow] duration-150 hover:-translate-0.5 hover:shadow-[8px_8px_0_oklch(0.16_0.02_60)] active:translate-1.5 active:shadow-none`}
               >
                 <div className="flex items-center gap-2 ">

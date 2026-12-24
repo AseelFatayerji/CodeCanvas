@@ -3,51 +3,29 @@ import CertificateTicket from "../../components/2D items/Ticket";
 import Decor from "../../components/shapes/Decor";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAward } from "@fortawesome/free-solid-svg-icons";
-import { Ribbon } from "../../components/shapes/Blobs";
 
 function Certificates() {
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState(null);
   const dialog = useRef(null);
-  const certificates = [
-    {
-      name: "Web Development",
-      year: "2026",
-      issuer: "tester",
-      color: "#FF6FB5",
-      image: "/certificates/certificate-1.png",
-    },
-    {
-      name: "UI/UX Design",
-      year: "2026",
-      issuer: "tester",
-      color: "#5BE6A6",
-      image: "/certificates/certificate-2.png",
-    },
-    {
-      name: "Database",
-      year: "2026",
-      issuer: "tester",
-      color: "#8EC5FF",
-      image: "/certificates/certificate-3.png",
-    },
-    {
-      name: "Web Development",
-      year: "2026",
-      issuer: "tester",
-      color: "#8EC5FF",
-      image: "/certificates/certificate-4.png",
-    },
-    {
-      name: "UI/UX Design",
-      year: "2026",
-      issuer: "tester",
-      color: "#FFFF",
-      image: "/certificates/certificate-5.png",
-    },
-  ];
+  const COLORS = ["#FF6FB5", "#5BE6A6", "#8EC5FF", "#FFFFFF"];
 
-  const total = 10;
+  const certificates = __CERTIFICATES__.map((file, i) => {
+    const [issuer, name, year] = file.name
+      .replace(/\.[^.]+$/, "")
+      .split("-")
+      .map((part) => part.replace(/_/g, " "));
+
+    return {
+      name,
+      issuer,
+      year,
+      image: file.url,
+      color: COLORS[i % COLORS.length],
+    };
+  });
+
+  const total = certificates.length;
   const visible = showAll ? certificates : certificates.slice(0, 5);
 
   useEffect(() => {
@@ -62,7 +40,7 @@ function Certificates() {
           <FontAwesomeIcon icon={faAward} className="text-5xl rotate-5" />
         </Decor>
       </div>
-      <div className="grid justify-items-center gap-10 py-7 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid justify-items-center gap-10 pb-28 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((cert, index) => (
           <CertificateTicket
             key={index}
@@ -86,7 +64,7 @@ function Certificates() {
           <span className="font-['Caveat',cursive] text-4xl font-bold">
             {showAll ? "okay, that's all" : "psst, there's more"}
           </span>
-          <span className="font-['Bungee',sans-serif] text-4xl uppercase">
+          <span className="fredoka font-light text-2xl uppercase">
             {showAll ? "Show less" : `View all ${total}`}
           </span>
         </button>

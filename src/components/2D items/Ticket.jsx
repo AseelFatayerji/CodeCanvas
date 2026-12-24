@@ -1,67 +1,88 @@
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-const notch =
-  "absolute left-[-1.5px] size-8 -translate-x-1/2 rounded-full border-4 border-black bg-[#0b0a12]";
+const notch = "absolute size-8 rounded-full border-4 border-black bg-[#0b0a12]";
 
 export default function CertificateTicket({
   number,
   name,
   issuer,
   year,
-  description,
   color = "#5BE6A6",
   onVerify,
   tilt = 0,
 }) {
-  const [verified, setVerified] = useState(false);
+  const [torn, setTorn] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const verify = () => {
+    if (torn) return onVerify();
+    setTorn(true);
+    timer.current = setTimeout(onVerify, 800);
+  };
 
   return (
     <article
-      className="relative flex min-h-44 w-full max-w-sm rounded-2xl border-[3px] border-black bg-[#5BE6A6] text-black shadow-[6px_6px_0_#fff]"
-      style={{ backgroundColor: color, rotate: `${tilt}deg` }}
+      className="relative flex min-h-44 w-full max-w-sm text-black"
+      style={{ rotate: `${tilt}deg` }}
     >
-      <div className="flex min-w-0 flex-1 flex-col items-start p-4">
+      <div
+        className={`relative flex min-w-0 flex-1 flex-col items-start rounded-l-2xl border-[3px] border-black p-4 shadow-[6px_6px_0_#fff] [border-style:solid_dashed_solid_solid] `}
+        style={{ backgroundColor: color }}
+      >
         <p className="font-['Caveat',cursive] text-2xl font-bold">
           No. {String(number).padStart(2, "0")}
         </p>
-        <h3 className="mt-auto py-2 font-['Bungee',sans-serif] text-base uppercase leading-tight wrap-break-word">
+        <h3 className="mt-auto py-2 space-grotesk text-base uppercase leading-tight wrap-break-word">
           {name}
         </h3>
-        {description && (
-          <p className="mb-2 font-['Space_Grotesk',sans-serif] text-xs font-medium leading-snug">
-            {description}
-          </p>
-        )}
-        <p className="mt-auto font-['Space_Grotesk',sans-serif] text-sm font-bold">
-          {issuer}
-        </p>
+        <p className="mt-auto fredoka text-lg">{issuer}</p>
+
+        <span
+          aria-hidden="true"
+          className={`${notch} -right-9.5 -top-0.5 -translate-x-1/2 -translate-y-1/2`}
+        />
+        <span
+          aria-hidden="true"
+          className={`${notch} -right-9.5 -bottom-0.5 -translate-x-1/2 translate-y-1/2`}
+        />
       </div>
 
-      <div className="relative flex w-20 shrink-0 flex-col items-center justify-between border-l-[3px] border-dashed border-black px-2 py-4">
-        <span aria-hidden="true" className={`${notch} -top-0.5 -translate-y-1/2`} />
-        <span aria-hidden="true" className={`${notch} -bottom-0.5 translate-y-1/2`} />
+      <motion.div
+        className="flex w-20 shrink-0 origin-bottom-left"
+        animate={torn ? { x: 16, y: 10, rotate: 9 } : { x: 0, y: 0, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 12 }}
+      >
+        <div
+          className={`relative flex w-full flex-col items-center justify-between rounded-r-2xl border-[3px] border-black px-2 py-4 shadow-[6px_6px_0_#fff] [border-style:solid_solid_solid_dashed]
+          `}
+          style={{ backgroundColor: color }}
+        >
+          <span
+            aria-hidden="true"
+            className={`${notch} -left-0.5 -top-0.5 -translate-x-1/2 -translate-y-1/2`}
+          />
+          <span
+            aria-hidden="true"
+            className={`${notch} -left-0.5 -bottom-0.5 -translate-x-1/2 translate-y-1/2`}
+          />
 
-        <p className="font-['Bungee',sans-serif] text-sm">{year}</p>
+          <p className="font-['Bungee',sans-serif] text-sm">{year}</p>
 
-        {onVerify && (
-          <button
-            type="button"
-            onClick={() => {
-              setVerified(true);
-              onVerify();
-            }}
-            aria-label={`Verify ${name}`}
-            className="grid h-10 w-full cursor-pointer place-items-center rounded-lg bg-black text-sm font-['Space_Grotesk',sans-serif] font-bold text-white transition-transform hover:-translate-y-1"
-          >
-            Verify
-          </button>
-        )}
-      </div>
-      {verified && (
-        <span className="pointer-events-none absolute bottom-10 left-1/3 -rotate-12 rounded-md border-4 border-black bg-white px-2 font-['Bungee',sans-serif] text-sm">
-          VERIFIED ✓
-        </span>
-      )}
+          {onVerify && (
+            <button
+              type="button"
+              onClick={verify}
+              aria-label={`Verify ${name}`}
+              className="grid h-8 w-full cursor-pointer place-items-center rounded-lg bg-black text-xs font-['Space_Grotesk',sans-serif] font-bold text-white transition-transform hover:-translate-y-1"
+            >
+              {torn ? "View" : "Verify"}
+            </button>
+          )}
+        </div>
+      </motion.div>
     </article>
   );
 }

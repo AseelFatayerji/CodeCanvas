@@ -4,7 +4,7 @@ function Shape({ viewBox = "0 0 200 200", className = "", children }) {
       viewBox={viewBox}
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={`overflow-visible fill-current ${className}`}
+      className={`overflow-visible fill-current pointer-events-none ${className}`}
     >
       {children}
     </svg>
@@ -45,19 +45,23 @@ export function Ribbon({ className }) {
     <Shape viewBox="0 0 300 200" className={className}>
       <path d="m 0 8 c 22 -4 40 10 44 36 C 48 68 58 82 80 80 C 102 78 100 58 122 58 C 146 58 146 92 170 108 C 194 124 214 112 240 128 C 262 142 281 191 249 187 C 184 183 210 223 170 223 C 145 223 125 200 108 195 C 85 190 76 179 70 170 C 61 155 44 162 29 160 C 7 159 4 151 0 136 z" />
       <circle cx="94" cy="32" r="11" />
-      <circle cx="72" cy="14" r="4" />
+      <circle cx="72" cy="25" r="4" />
       <circle cx="222" cy="86" r="10" />
       <circle cx="250" cy="104" r="3" />
-      <g className="fill-black">
-        <circle cx="24" cy="70" r="4" />
-        <circle cx="36" cy="92" r="1.5" />
-        <circle cx="18" cy="108" r="4" />
-        <circle cx="132" cy="86" r="5" />
-      </g>
     </Shape>
   );
 }
-
+export function Ribbon2({ className }) {
+  return (
+    <Shape viewBox="0 0 300 200" className={className}>
+      <path d="m 0 8 c 22 -4 40 10 44 36 C 48 68 58 82 80 80 C 102 78 104 70 124 54 C 185 12 135 132 213 91 C 278 52 267 149 230 165 C 184 183 212 197 194 212 C 185 220 170 225 150 216 C 116 192 157 168 117 167 C 99 168 59 180 72 138 C 87 109 4 151 -1 81 z" />
+      <circle cx="94" cy="20" r="11" />
+      <circle cx="72" cy="14" r="4" />
+      <circle cx="282" cy="146" r="10" />
+      <circle cx="250" cy="104" r="3" />
+    </Shape>
+  );
+}
 export function Squiggle({ className }) {
   return (
     <Shape viewBox="0 0 300 80" className={className}>
