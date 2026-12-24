@@ -5,7 +5,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./css/App.css";
 import "./css/animated.css";
 
-import { Hero2D, Services2D, Projects2D, Contact2D, Banner } from "./pages";
+import {
+  Hero2D,
+  Services2D,
+  Projects2D,
+  Contact2D,
+  Banner,
+  About2D,
+} from "./pages";
 import Navbar from "./components/navbar";
 
 import { useMediaQuery } from "react-responsive";
@@ -17,7 +24,7 @@ import TechStacks from "./components/2D items/TechStacks";
 import Process2D from "./components/2D items/Process";
 import Arrow from "./components/shapes/Arrow";
 import Certificates from "./pages/2D/Certificates";
-import { Ribbon } from "./components/shapes/Blobs";
+import { Ribbon, SplashBlob, Squiggle } from "./components/shapes/Blobs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -103,12 +110,12 @@ function App() {
         )}
       </div>
 
-      <div className="mx-10 mb-5 border-2 border-gray-600 rounded-4xl bg-[#8E23F8] items-center flex justify-evenly relative">
-        About ME
+      <div className="mx-10 mb-5 relative z-3">
+        <About2D isMobile={isMobile} />
       </div>
 
       <div className="relative z-1">
-        <div className="absolute -top-30 -left-20  h-2/3 w-2/3  -z-2">
+        <div className="absolute -top-35 left-0 w-[75%] -z-2 ">
           <Ribbon className="text-blue-300" />
         </div>
         <div className="z-3">
@@ -159,7 +166,7 @@ function App() {
         <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
         <Projects2D isMobile={isMobile} />
       </div>
-      <div className="relative">
+      <div className="relative z-3">
         <Decor
           className="absolute -top-140 -rotate-8 w-fit z-20 scale-70 md:scale-100 md:right-15"
           loop="bob"
@@ -167,7 +174,7 @@ function App() {
           delay={0.8}
           duration="4.5s"
         >
-          <div className="relative space-grotesk  flex flex-col items-center justify-center gap-2">
+          <div className="relative space-grotesk  flex flex-col items-center justify-center gap-2 z-2">
             <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
               A Few Projects
             </h3>
@@ -187,21 +194,27 @@ function App() {
           </div>
         </Decor>
       </div>
-      <div className="mx-10 flex justify-evenly gap-5">
-        <div className="my-5 w-3/4 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
+      <div className="mx-10 my-5 flex justify-evenly gap-5 relative z-2">
+        <div className="w-3/4 ">
           <Process2D isMobile={isMobile} />
         </div>
-        <div className="my-5 w-1/4 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
+        <div className="w-1/4 overflow-hidden">
           <TechStacks isMobile={isMobile} />
         </div>
+        <div className="absolute -top-75 -right-20 w-2/3 -z-6 rotate-10">
+          <SplashBlob className="text-[#5BE6A6]" />
+        </div>
       </div>
-      <div className="mx-10 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
+      <div className="mx-10 relative z-3 border-2 border-gray-600 bg-blue-300  rounded-4xl">
+        Testemonials
+      </div>
+      <div className="mx-10 my-5  relative z-3">
         <Contact2D isMobile={isMobile} />
       </div>
-      <div className="mx-10 my-5 border-2 border-gray-600 bg-[#5BE6A6] rounded-4xl items-center justify-evenly">
+      <div className="mx-10 items-center justify-evenly">
         <Banner isMobile={isMobile} />
       </div>
-      <footer className="w-full h-20 bg-black/30 flex items-center justify-center select-none">
+      <footer className="w-full h-20 bg-black/30 flex items-center justify-center select-none fredoka">
         <p className="text-gray-400 text-sm">
           &copy; {year} Aseel Fatayerji. All rights reserved.
         </p>

@@ -82,7 +82,7 @@ function Contact2D({ isMobile }) {
   };
 
   return (
-    <section id="Contact" className=" ">
+    <section id="Contact" className="border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly">
       <motion.div
         className="relative z-10 flex flex-col md:flex-row "
         variants={container}

@@ -90,7 +90,7 @@ function Process2D({ isMobile }) {
     <section
       id="Process"
       ref={root}
-      className="relative w-full select-none px-5 py-4 sm:px-8 sm:py-6 md:px-10 md:py-8"
+      className="relative w-full select-none px-5 py-4 sm:px-8 sm:py-6 md:px-10 md:py-8 border-2 border-gray-600 bg-[#05050a] rounded-4xl items-center justify-evenly"
     >
       <h2 className="process-title text-xl sm:text-2xl md:text-3xl lg:text-5xl">
         HOW I WORK

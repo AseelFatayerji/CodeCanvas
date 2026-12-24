@@ -61,9 +61,9 @@ function TechStacks({ isMobile }) {
     { icon: faBootstrap, color: "#8312FA" },
   ];
   return (
-    <div className="flex flex-col justify-between ">
+    <div className="flex flex-col h-full gap-5 border-2 border-gray-600 bg-[#05050a] rounded-4xl ">
       <motion.div
-        className=" flex px-5 pb-8 mb-10 "
+        className=" flex px-5"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
@@ -88,7 +88,7 @@ function TechStacks({ isMobile }) {
           </Decor>
         </motion.div>
       </motion.div>
-      <div className="-mt-10">
+      <div>
         <ScrollVelocity
           rows={[first_line, second_line]}
           velocity={60}
