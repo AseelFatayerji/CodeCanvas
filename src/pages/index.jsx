@@ -10,5 +10,7 @@ import Projects2D from "./2D/Projects-2";
 import Contact2D from "./2D/Contact-2";
 import Banner from "./2D/Banner";
 import About2D from "./2D/About-2";
+import Testimonials from "./2D/Testimonials";
+import Certificates from "./2D/Certificates";
 
-export { Hero2D, Services2D, Projects2D, Contact2D, Banner, About2D };
+export { Hero2D, Services2D, Projects2D, Contact2D, Banner, About2D, Testimonials, Certificates };

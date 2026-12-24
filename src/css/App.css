@@ -107,6 +107,142 @@ body {
   @apply px-6 bg-[#242424] rounded-lg border-4 border-white shadow-[6px_6px_0_#FB64B6];
 }
 
+
+
+@keyframes tr-12-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+    rotate: -1.5deg;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+.tr-12__card:hover {
+  translate: -2px -2px;
+  box-shadow: 9px 9px 0 var(--tr-12-ink);
+}
+
+.tr-12__card:active {
+  translate: 6px 6px;
+  box-shadow: 0 0 0 var(--tr-12-ink);
+}
+
+.tr-12__card:focus-visible {
+  outline: 3px solid var(--tr-12-ink);
+  outline-offset: 5px;
+}
+
+.tr-12__rate {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--tr-12-ink);
+}
+
+.tr-12__rate i {
+  opacity: .24;
+  font-style: normal;
+}
+
+.tr-12__rate b {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border: 2px solid var(--tr-12-ink);
+  border-radius: 6px;
+  background: oklch(1 0 0/.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-12__card blockquote {
+  font-size: 16.5px;
+  line-height: 1.42;
+  font-weight: 620;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+  color: oklch(0.2 0.02 60);
+}
+
+.tr-12__card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 14px;
+  border-top: 3px solid var(--tr-12-ink);
+}
+
+.tr-12__card figcaption img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 3px solid var(--tr-12-ink);
+  background: oklch(0.95 0.04 60);
+}
+
+.tr-12__card figcaption span {
+  display: grid;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--tr-12-mut);
+  font-weight: 600;
+}
+
+.tr-12__card figcaption b {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tr-12-ink);
+  letter-spacing: -.015em;
+}
+
+.tr-12__tag {
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-end: 14px;
+  padding: 4px 10px;
+  border: 2.5px solid var(--tr-12-ink);
+  border-radius: 8px;
+  background: oklch(0.16 0.02 60);
+  color: oklch(0.97 0.02 100);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  rotate: 2.5deg;
+}
+
+.tr-12__chip {
+  font-family: ui-monospace,Menlo,Consolas,monospace;
+  font-size: 11.5px;
+  color: var(--tr-12-ink);
+  padding: 9px 15px;
+  border: 2.5px solid var(--tr-12-ink);
+  border-radius: 10px;
+  background: oklch(1 0 0/.6);
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-12__card {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+
+
+
+
 @theme inline {
   --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
 

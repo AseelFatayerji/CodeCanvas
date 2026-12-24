@@ -61,7 +61,7 @@ function TechStacks({ isMobile }) {
     { icon: faBootstrap, color: "#8312FA" },
   ];
   return (
-    <div className="flex flex-col h-full gap-5 border-2 border-gray-600 bg-[#05050a] rounded-4xl ">
+    <div className="flex flex-col h-full gap-5 border-2 border-gray-600 bg-[#05050a] rounded-4xl select-none ">
       <motion.div
         className=" flex px-5"
         initial="hidden"

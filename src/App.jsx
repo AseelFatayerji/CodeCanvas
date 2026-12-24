@@ -7,11 +7,13 @@ import "./css/animated.css";
 
 import {
   Hero2D,
+  About2D,
   Services2D,
   Projects2D,
+  Certificates,
+  Testimonials,
   Contact2D,
   Banner,
-  About2D,
 } from "./pages";
 import Navbar from "./components/navbar";
 
@@ -23,7 +25,6 @@ import Decor from "./components/shapes/Decor";
 import TechStacks from "./components/2D items/TechStacks";
 import Process2D from "./components/2D items/Process";
 import Arrow from "./components/shapes/Arrow";
-import Certificates from "./pages/2D/Certificates";
 import { Ribbon, SplashBlob, Squiggle } from "./components/shapes/Blobs";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -205,8 +206,8 @@ function App() {
           <SplashBlob className="text-[#5BE6A6]" />
         </div>
       </div>
-      <div className="mx-10 relative z-3 border-2 border-gray-600 bg-blue-300  rounded-4xl">
-        Testemonials
+      <div className="mx-10 relative z-3 ">
+        <Testimonials isMobile={isMobile} />
       </div>
       <div className="mx-10 my-5  relative z-3">
         <Contact2D isMobile={isMobile} />
