@@ -30,7 +30,7 @@ function Services2D() {
 
   return (
     <div id="Services" ref={root} className="w-[50%] p-10 flex flex-col text-black select-none">
-      <h2 className="service-title text-3xl md:text-5xl">WHAT I DO</h2>
+      <h2 className="service-title text-3xl md:text-5xl [text-shadow:4px_4px_0_oklch(1_0_59)]">WHAT I DO</h2>
       <ul className="flex flex-col gap-5 mt-8">
         {services.map((service) => (
           <li key={service.name} className="service-item md:w-[80%]">

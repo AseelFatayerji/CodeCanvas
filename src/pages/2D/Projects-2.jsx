@@ -92,7 +92,7 @@ function Projects2D({ isMobile }) {
         {!isMobile && (
           <>
             <motion.h2
-              className="font-bold text-3xl pl-10 select-none md:text-5xl md:block hidden"
+              className="font-bold text-3xl pl-10 select-none md:text-5xl  [text-shadow:4px_4px_0_oklch(1_0_59)]"
               initial={{ x: -200, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.5 }}
@@ -135,25 +135,6 @@ function Projects2D({ isMobile }) {
           />
         </div> */}
       </div>
-      {isMobile && (
-        <motion.div
-          className="w-full py-2 text-center overflow-hidden"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.5 }}
-        >
-          <motion.h2
-            className="font-bold text-4xl select-none w-full text-white [text-shadow:0.05em_0.05em_0_#000]"
-            variants={{
-              hidden: { x: -200, opacity: 0 },
-              show: { x: 0, opacity: 1 },
-            }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            SELECTED WORK
-          </motion.h2>
-        </motion.div>
-      )}
     </section>
   );
 }

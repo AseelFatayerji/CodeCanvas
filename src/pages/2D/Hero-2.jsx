@@ -14,7 +14,7 @@ import BouncyView from "../../components/interactive/BouncyText";
 import HeroIMage from "../../components/2D items/HeroImage";
 import { CornerBlob } from "../../components/shapes/Blobs";
 
-const TEXT_SHADOW = "[text-shadow:0.06em_0.06em_0_#FB64B6]";
+const TEXT_SHADOW = "[text-shadow:0.06em_0.06em_0_#8E23F8]";
 
 function Hero2D({ isMobile }) {
   const root = useRef(null);
@@ -117,7 +117,7 @@ function Hero2D({ isMobile }) {
               that provide seamless UI/UX.
             </h3>
           </div>
-          <div className="flex items-center justify-end mr-5 mt-18 gap-2 text-white anim-bob md:justify-start md:ml-6">
+          <div className="flex items-center justify-end mr-5 mt-18 gap-2 p-3 text-white border-2 border-white bg-[#05050a] rounded-xl anim-bob md:justify-start md:ml-6">
             <FontAwesomeIcon icon={faEarthAsia} className="text-4xl" />
             <div className="text-xs select-none">
               <h4>Based in Lebanon </h4>
