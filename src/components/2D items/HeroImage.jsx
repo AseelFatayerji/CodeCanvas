@@ -77,7 +77,7 @@ function HeroIMage() {
         delay={1}
         duration="5s"
       >
-        <FontAwesomeIcon icon={faCircleNotch} className="text-6xl text-white" />
+        <FontAwesomeIcon icon={faCircleNotch} className="text-6xl text-white " />
       </Decor>
       <Decor
         className="absolute right-1/3 top-35 z-20"
@@ -92,7 +92,7 @@ function HeroIMage() {
         loop="bounce"
         delay={1.2}
       >
-        <Ticks className="h-16 w-16 rotate-270" color="#8E23F8" />
+        <Ticks className="h-16 w-16 rotate-270 " color="#8E23F8" />
       </Decor>
       <Decor
         className="absolute left-46 top-[58%] z-20"
@@ -100,7 +100,7 @@ function HeroIMage() {
         delay={1.3}
         duration="2.8s"
       >
-        <Ticks className="size-12 -rotate-45" color="#75fffd" />
+        <Ticks className="size-12 -rotate-45 " color="#75fffd" />
       </Decor>
       <Decor
         className="absolute right-12  top-56 z-20"
@@ -110,7 +110,7 @@ function HeroIMage() {
       >
         <FontAwesomeIcon
           icon={faCode}
-          className="text-[#FB64B6] text-[5rem] -rotate-15"
+          className="text-[#FB64B6] text-[5rem] -rotate-15 drop-shadow-[4px_4px_0_#111] aria-hidden=true md:block"
         />
       </Decor>
     </div>

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import axios from "axios";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { PuddleBlob, SplashBlob } from "../../components/shapes/Blobs";
 
 const photo = (id) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=140&h=140&fit=crop&auto=format`;
@@ -65,7 +66,10 @@ function Testimonials() {
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-4xl border-2 border-gray-600 bg-blue-300">
+    <div className="overflow-hidden relative rounded-4xl border-2 border-gray-600 bg-blue-300 z-1">
+      <div className="absolute -top-10 -left-40 -z-4">
+        <SplashBlob className={"w-[200%] text-blue-500"} />
+      </div>
       <section
         aria-label="Neo-brutalist review card demo"
         className="w-full  text-[oklch(0.16_0.02_60)] antialiased"
@@ -104,11 +108,17 @@ function Testimonials() {
                 <div className="flex items-center gap-2 ">
                   <span aria-hidden="true">
                     {Array.from({ length: r.rating }, (_, starIndex) => (
-                      <FontAwesomeIcon key={`filled-${starIndex}`} icon={faStar} />
+                      <FontAwesomeIcon
+                        key={`filled-${starIndex}`}
+                        icon={faStar}
+                      />
                     ))}
                     <span className="opacity-25">
                       {Array.from({ length: 5 - r.rating }, (_, starIndex) => (
-                        <FontAwesomeIcon key={`empty-${starIndex}`} icon={faStar} />
+                        <FontAwesomeIcon
+                          key={`empty-${starIndex}`}
+                          icon={faStar}
+                        />
                       ))}
                     </span>
                   </span>

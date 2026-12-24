@@ -13,6 +13,7 @@ import {
 import Ticks from "../../components/shapes/Ticks";
 import Arrow from "../../components/shapes/Arrow";
 import Decor from "../../components/shapes/Decor";
+import { CornerBlob } from "../../components/shapes/Blobs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -87,12 +88,12 @@ function Projects2D({ isMobile }) {
   }, [loading]);
 
   return (
-    <section id="Projects" className=" text-black">
-      <div className="relative ">
+    <section id="Projects" className="relative isolate pl-16 text-black overflow-hidden rounded-r-4xl">
+      <div className="relative z-1">
         {!isMobile && (
           <>
             <motion.h2
-              className="font-bold text-3xl pl-10 select-none md:text-5xl  [text-shadow:4px_4px_0_oklch(1_0_59)]"
+              className="font-bold text-3xl pt-10 select-none md:text-5xl  [text-shadow:4px_4px_0_oklch(1_0_59)]"
               initial={{ x: -200, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.5 }}
@@ -102,7 +103,6 @@ function Projects2D({ isMobile }) {
             </motion.h2>
           </>
         )}
-
       </div>
 
       <div
@@ -134,6 +134,9 @@ function Projects2D({ isMobile }) {
             icon={faMoneyBill}
           />
         </div> */}
+      </div>
+      <div className="absolute top-0 right-0 -z-1 w-[65%] rotate-90 overflow-hidden">
+        <CornerBlob className="text-[#ff92c7]  overflow-hidden" />
       </div>
     </section>
   );

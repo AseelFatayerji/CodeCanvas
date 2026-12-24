@@ -105,7 +105,7 @@ function App() {
           >
             <FontAwesomeIcon
               icon={faAsterisk}
-              className=" text-9xl text-blue-300"
+              className=" text-9xl text-blue-300 drop-shadow-[4px_4px_0_#111] aria-hidden=true md:block"
             />
           </Decor>
         )}
@@ -162,9 +162,9 @@ function App() {
           </text>
         </svg>
       </div>
-      <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] items-center flex justify-evenly gap-2 relative z-3">
+      <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] flex relative z-3">
         <Services2D isMobile={isMobile} />
-        <div className="absolute left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
+        <div className="absolute my-2 self-center left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
         <Projects2D isMobile={isMobile} />
       </div>
       <div className="relative z-3">

@@ -62,12 +62,12 @@ function Hero2D({ isMobile }) {
           {!isMobile && (
             <>
               <Decor
-                className="absolute  top-27 font-sans font-bold"
+                className="absolute  top-27"
                 loop="bounce"
                 delay={0.7}
                 duration="5s"
               >
-                <b className="text-[#8E23F8]">
+                <b className="text-[#8E23F8]  font-['Bungee',sans-serif] text-7xl  [text-shadow:4px_4px_0_#111] md:block">
                   {"{ }"}
                 </b>
               </Decor>
