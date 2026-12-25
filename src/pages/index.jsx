@@ -12,5 +12,6 @@ import Banner from "./2D/Banner";
 import About2D from "./2D/About-2";
 import Testimonials from "./2D/Testimonials";
 import Certificates from "./2D/Certificates";
+import ContactMobile from "./2D/Contact-Mobile";
 
-export { Hero2D, Services2D, Projects2D, Contact2D, Banner, About2D, Testimonials, Certificates };
+export { Hero2D, Services2D, Projects2D, Contact2D, ContactMobile, Banner, About2D, Testimonials, Certificates };

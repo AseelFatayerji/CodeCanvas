@@ -14,6 +14,7 @@ import {
   Testimonials,
   Contact2D,
   Banner,
+  ContactMobile,
 } from "./pages";
 import Navbar from "./components/navbar";
 
@@ -223,7 +224,7 @@ function App() {
           <Testimonials isMobile={isMobile} />
         </div>
         <div className="mx-3 md:mx-10 my-5  relative z-3">
-          <Contact2D isMobile={isMobile} />
+          {isMobile ? <ContactMobile isMobile={isMobile}/>: <Contact2D />}
         </div>
         <div className="items-center justify-evenly relative z-3">
           <Banner isMobile={isMobile} />

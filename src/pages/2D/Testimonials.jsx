@@ -157,7 +157,7 @@ function Testimonials() {
             onTouchStart={() => (resumeAt.current = Infinity)}
             onTouchEnd={pauseBriefly}
             onTouchCancel={pauseBriefly}
-            className="flex min-w-0 cursor-grab gap-6 overflow-x-auto px-1 pb-3 select-none fredoka active:cursor-grabbing [scrollbar-width:none]"
+            className="flex min-w-0 cursor-grab gap-6 overflow-x-auto px-1 pb-3 select-none fredoka active:cursor-grabbing scrollbar-none"
           >
             {reviews.map((r) => (
               <motion.figure
