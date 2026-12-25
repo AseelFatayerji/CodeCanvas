@@ -66,7 +66,7 @@ function Testimonials() {
   }, []);
 
   return (
-    <div className="overflow-hidden relative rounded-4xl border-2 border-gray-600 bg-[#FFD84D] z-1 mx-10">
+    <div className="overflow-hidden relative rounded-4xl border-2 border-gray-600 bg-[#FFD84D] z-1 mx-3 md:mx-10">
       <div className="absolute -top-10 -left-40 -z-4">
         <SplashBlob className={"w-[200%] text-[#FFC53D]"} />
       </div>
@@ -83,7 +83,7 @@ function Testimonials() {
             </h2>
             <span
               aria-hidden="true"
-              className={`${INK} inline-block w-fit h-fit -rotate-4 rounded-[10px] bg-[oklch(0.86_0.19_145)] px-4 py-2 text-md font-extrabold shadow-[4px_4px_0_oklch(0.16_0.02_60)]`}
+              className={`${INK} md:scale-100 scale-80 inline-block w-fit h-fit -rotate-4 rounded-[10px] bg-[oklch(0.86_0.19_145)] px-4 py-2 text-md font-extrabold shadow-[4px_4px_0_oklch(0.16_0.02_60)]`}
             >
               {avg.toFixed(1)} <FontAwesomeIcon icon={faStar} /> avg
             </span>

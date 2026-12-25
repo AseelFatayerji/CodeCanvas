@@ -9,14 +9,16 @@ export default function Project2D({
   icon,
   tags = [],
   color = "#a66bff",
-  image,
 }) {
   const [failed, setFailed] = useState(false);
   const preview =
-    image ??
-    (demo?.startsWith("http")
-      ? `https://api.microlink.io/?url=${encodeURIComponent(demo)}&screenshot=true&meta=false&embed=screenshot.url`
-      : null);
+    name != "BurnBites"
+      ? demo?.startsWith("http")
+        ? `https://api.microlink.io/?url=${encodeURIComponent(demo)}&screenshot=true&meta=false&embed=screenshot.url`
+        : null
+      : demo?.startsWith("http")
+        ? `https://api.microlink.io/?url=${encodeURIComponent(link)}&screenshot=true&meta=false&embed=screenshot.url`
+        : null;
 
   return (
     <article
@@ -53,7 +55,9 @@ export default function Project2D({
           {name}
         </h3>
 
-        <p className="text-sm font-medium leading-snug text-pretty line-clamp-4">{disc}</p>
+        <p className="text-sm font-medium leading-snug text-pretty line-clamp-4">
+          {disc}
+        </p>
 
         {tags.length > 0 && (
           <ul className="mt-1 flex flex-wrap gap-2">

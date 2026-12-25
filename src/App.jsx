@@ -82,11 +82,7 @@ function App() {
         })
         .to(
           badge.current,
-          {
-            rotation: 0,
-            duration: 0.9,
-            ease: "elastic.out(1, 0.3)",
-          },
+          { rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.3)" },
           "<",
         );
     }, badgeWrap);
@@ -117,7 +113,7 @@ function App() {
           )}
         </div>
 
-        <div className="mx-10 mb-5 relative z-1">
+        <div className="mx-3 md:mx-10 mb-5 relative z-1">
           <About2D isMobile={isMobile} />
         </div>
 
@@ -126,25 +122,28 @@ function App() {
             <Ribbon className="text-blue-300 " />
           </div>
           <div className="z-3">
-            <Certificates />
+            <Certificates isMobile={isMobile}/>
           </div>
         </div>
         <div
-          className={`relative z-10 select-none fredoka ${isMobile ? "scale-50" : "scale-70"}`}
+          className={`relative z-10 select-none fredoka ${isMobile ? "flex justify-end -mt-30 pr-3 pointer-events-none" : "scale-70"}`}
           ref={badgeWrap}
         >
           <svg
             ref={badge}
-            viewBox="0 0 150 150"
+            viewBox={isMobile ? "40 40 170 170" : "0 0 150 150"}
             xmlns="http://www.w3.org/2000/svg"
             overflow="visible"
-            className="absolute -left-95 -top-40 -translate-y-1/2 -rotate-12 z-30 w-44 md:w-56 "
+            className={
+              isMobile
+                ? "w-28 shrink-0"
+                : "absolute -left-95 -top-40 -translate-y-1/2 -rotate-12 z-30 w-44 md:w-56"
+            }
           >
             <polygon
               points="125,45 141.82323793166384,62.21482129121056 165,55.7179676972449 170.9619407771256,79.03805922287441 194.28203230275508,85 187.78517870878943,108.17676206833615 205,125 187.78517870878943,141.82323793166384 194.2820323027551,165 170.9619407771256,170.9619407771256 165.00000000000003,194.28203230275508 141.82323793166387,187.78517870878943 125,205 108.17676206833617,187.78517870878943 85.00000000000001,194.2820323027551 79.03805922287444,170.96194077712562 55.717967697244916,165.00000000000003 62.214821291210576,141.8232379316639 45,125.00000000000001 62.214821291210555,108.17676206833617 55.71796769724487,85.00000000000006 79.03805922287441,79.03805922287441 84.99999999999997,55.717967697244916 108.1767620683361,62.214821291210576"
               className="fill-[#FFD84D] stroke-black"
               strokeWidth="2"
-              transform="translate(0 0) rotate(0 125 125) scale(1)"
             />
             <text
               x="100"
@@ -168,46 +167,47 @@ function App() {
             </text>
           </svg>
         </div>
-        <div className="mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] flex relative z-3">
+        <div className="mx-3 md:mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] flex flex-col md:flex-row relative z-3">
           <Services2D isMobile={isMobile} />
-          <div className="absolute pointer-events-none my-2 self-center left-[25%] w-1.5 h-[80%] bg-black rounded-2xl" />
+          <div className=" absolute pointer-events-none m-2 self-center w-[80%] h-1.5 top-[25%] md:left-[25%] md:w-1.5 md:h-[80%] bg-black rounded-2xl" />
           <Projects2D isMobile={isMobile} />
         </div>
-        <div className="relative z-3">
-          <Decor
-            className="absolute -top-140 -rotate-8 w-fit z-20 scale-70 md:scale-100 md:right-15"
-            loop="bob"
-            inView
-            delay={0.8}
-            duration="4.5s"
-          >
-            <div className="relative space-grotesk  flex flex-col items-center justify-center gap-2 z-2">
-              <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
-                A Few Projects
-              </h3>
-              <h3 className="bg-[#141414] text-white py-2 px-3 -mt-2.5 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
-                I'm Proud of.
-              </h3>
-              <div className="absolute z-10 top-5 -right-22 rotate-55">
-                <Arrow
-                  direction="left"
-                  flipY
-                  flipX
-                  curves={1}
-                  size={200}
-                  color="white"
-                />
+        {!isMobile && (
+          <div className="relative z-3">
+            <Decor
+              className="absolute -top-140 -rotate-8 w-fit z-20 scale-70 md:scale-100 md:right-15"
+              loop="bob"
+              inView
+              delay={0.8}
+              duration="4.5s"
+            >
+              <div className="relative space-grotesk  flex flex-col items-center justify-center gap-2 z-2">
+                <h3 className="bg-[#141414] text-white py-2 px-4 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
+                  A Few Projects
+                </h3>
+                <h3 className="bg-[#141414] text-white py-2 px-3 -mt-2.5 rounded-lg border-4 border-[#141414] shadow-[4px_4px_0_#fff] w-fit text-center">
+                  I'm Proud of.
+                </h3>
+                <div className="absolute z-10 top-5 -right-22 rotate-55">
+                  <Arrow
+                    direction="left"
+                    flipY
+                    flipX
+                    curves={1}
+                    size={200}
+                    color="white"
+                  />
+                </div>
               </div>
-            </div>
-          </Decor>
-
-          <div className="absolute pointer-events-none -top-75 right-0 size-15 rounded-full z-5 rotate-10 bg-[#5BE6A6]" />
-        </div>
-        <div className="mx-10 my-5 flex justify-evenly gap-5 relative z-2">
-          <div className="w-3/4 ">
+            </Decor>
+            <div className="absolute pointer-events-none -top-75 right-0 size-15 rounded-full z-5 rotate-10 bg-[#5BE6A6]" />
+          </div>
+        )}
+        <div className="mx-3 md:mx-10 my-5 flex flex-col md:flex-row justify-evenly gap-5 relative z-2">
+          <div className="w-full md:w-3/4">
             <Process2D isMobile={isMobile} />
           </div>
-          <div className="w-1/4 overflow-hidden">
+          <div className="w-full min-w-0 md:w-1/4 overflow-hidden">
             <TechStacks isMobile={isMobile} />
           </div>
           <div className="absolute pointer-events-none -top-75 -right-20 w-2/3 -z-6 rotate-10">
@@ -220,18 +220,18 @@ function App() {
           </div>
           <Testimonials isMobile={isMobile} />
         </div>
-        <div className="mx-10 my-5  relative z-3">
+        <div className="mx-3 md:mx-10 my-5  relative z-3">
           <Contact2D isMobile={isMobile} />
         </div>
         <div className="items-center justify-evenly relative z-3">
           <Banner isMobile={isMobile} />
         </div>
         <footer className="w-full h-20 bg-black/30 flex items-center justify-center select-none fredoka relative z-4">
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-400 text-sm px-4 text-center">
             &copy; {year} Aseel Fatayerji. All rights reserved.
           </p>
-          <div className="absolute bottom-0 right-0 pointer-events-none">
-            <CornerBlob className={"text-[#8E23F8] w-full rotate-180 -z-2"} />
+          <div className="absolute bottom-0 -right-25 md:right-0 pointer-events-none">
+            <CornerBlob className={"text-[#8E23F8] w-2/3 md:w-full rotate-180 -z-2"} />
           </div>
         </footer>
       </main>

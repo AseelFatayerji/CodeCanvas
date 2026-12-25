@@ -29,7 +29,7 @@ function Services2D() {
   }, []);
 
   return (
-    <div id="Services" ref={root} className="w-[50%] p-10 flex flex-col text-black select-none">
+    <div id="Services" ref={root} className="w-full md:w-[50%] p-5 md:p-10 flex flex-col text-black select-none">
       <h2 className="service-title text-3xl md:text-5xl [text-shadow:4px_4px_0_oklch(1_0_59)]">WHAT I DO</h2>
       <ul className="flex flex-col gap-5 mt-8">
         {services.map((service) => (
@@ -40,10 +40,13 @@ function Services2D() {
               aria-expanded={open === service.cmd}
               className="group flex w-full cursor-pointer items-center gap-4 text-left"
             >
-              <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-black transition-transform group-hover:-rotate-12">
-                <FontAwesomeIcon icon={service.icon} className="text-3xl text-white" />
+              <span className="flex size-14 md:size-20 shrink-0 items-center justify-center rounded-full bg-black transition-transform group-hover:-rotate-12">
+                <FontAwesomeIcon icon={service.icon} className="text-2xl md:text-3xl text-white" />
               </span>
               <span className="text-xl md:text-2xl font-extrabold fredoka">{service.name}</span>
+              <span aria-hidden="true" className="ml-auto text-3xl font-black">
+                {open === service.cmd ? "−" : "+"}
+              </span>
             </button>
             {open === service.cmd && (
               <div className="mt-2 rounded-lg border-[3px] border-black bg-[#141414] p-3 font-mono text-sm text-white shadow-[5px_5px_0_#000]">

@@ -8,11 +8,7 @@ import {
   faBookAtlas,
   faBurger,
   faCloudSun,
-  faMoneyBill,
 } from "@fortawesome/free-solid-svg-icons";
-import Ticks from "../../components/shapes/Ticks";
-import Arrow from "../../components/shapes/Arrow";
-import Decor from "../../components/shapes/Decor";
 import { CornerBlob } from "../../components/shapes/Blobs";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -24,7 +20,6 @@ function Projects2D({ isMobile }) {
   const [loading, setLoading] = useState(true);
   const grid = useRef(null);
   const username = "AseelFatayerji";
-  const icons = [faBurger, faCloudSun, faBookAtlas];
   const colors = ["#A66BFF", "#8EC5FF", "#5BE6A6"];
 
   useEffect(() => {
@@ -48,7 +43,7 @@ function Projects2D({ isMobile }) {
   }, []);
 
   useLayoutEffect(() => {
-    if (loading) return;
+    if (loading || isMobile) return;
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray(".project-card");
@@ -85,32 +80,31 @@ function Projects2D({ isMobile }) {
     }, grid);
 
     return () => ctx.revert();
-  }, [loading]);
+  }, [loading, isMobile]);
 
   return (
-    <section id="Projects" className="relative isolate pl-16 text-black overflow-hidden rounded-r-4xl">
+    <section
+      id="Projects"
+      className="relative isolate w-full min-w-0 md:pl-16 text-black overflow-hidden rounded-b-4xl md:rounded-bl-none md:rounded-r-4xl"
+    >
       <div className="relative z-1">
-        {!isMobile && (
-          <>
-            <motion.h2
-              className="font-bold text-3xl pt-10 select-none md:text-5xl  [text-shadow:4px_4px_0_oklch(1_0_59)]"
-              initial={{ x: -200, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              SELECTED WORK
-            </motion.h2>
-          </>
-        )}
+        <motion.h2
+          className="font-bold text-3xl px-5 md:px-0 pt-6 md:pt-10 select-none md:text-5xl [text-shadow:4px_4px_0_oklch(1_0_59)]"
+          initial={{ x: -200, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          SELECTED WORK
+        </motion.h2>
       </div>
 
       <div
         ref={grid}
-        className="grid grid-flow-col auto-cols-[minmax(14rem,1fr)] gap-5 overflow-x-auto px-6 pt-4 pb-6 md:px-10"
+        className="flex flex-col gap-2 px-5 pt-4 pb-10 lg:flex-row lg:gap-5 lg:overflow-x-auto lg:px-10"
       >
         {prjs.map((project, index) => (
-          <div className="project-card mt-5" key={project.name}>
+          <div className="project-card mt-5 w-full lg:w-56 lg:shrink-0" key={project.name}>
             <Project2D
               name={project.name}
               repo={project.repo}
@@ -118,24 +112,11 @@ function Projects2D({ isMobile }) {
               disc={project.disc}
               demo={project.demo}
               color={colors[index % colors.length]}
-              icon={icons[index % icons.length]}
             />
           </div>
         ))}
-        {/* <div className="project-card">
-          <Project2D
-            name={"Beadazzle Studio"}
-            repo={"//"}
-            link={"//"}
-            disc={
-              "A fully functional e-commerce website for a handmade bead charm business, built with React, Tailwind CSS, and Firebase."
-            }
-            demo={"//"}
-            icon={faMoneyBill}
-          />
-        </div> */}
       </div>
-      <div className="absolute top-0 right-0 -z-1 w-[65%] rotate-90 overflow-hidden">
+      <div className="absolute bottom-0 right-0 -z-1 w-[90%] rotate-180 pointer-events-none">
         <CornerBlob className="text-[#ff92c7]  overflow-hidden" />
       </div>
     </section>
