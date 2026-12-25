@@ -85,7 +85,7 @@ function Projects2D({ isMobile }) {
   return (
     <section
       id="Projects"
-      className="relative isolate w-full min-w-0 text-black overflow-hidden rounded-b-4xl md:rounded-bl-none md:rounded-r-4xl"
+      className="relative isolate w-full min-w-0 md:pl-16 text-black overflow-hidden rounded-b-4xl md:rounded-bl-none md:rounded-r-4xl"
     >
       <div className="relative z-1">
         <motion.h2
