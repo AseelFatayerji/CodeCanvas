@@ -122,7 +122,7 @@ function App() {
             <Ribbon className="text-blue-300 " />
           </div>
           <div className="z-3">
-            <Certificates isMobile={isMobile}/>
+            <Certificates isMobile={isMobile} />
           </div>
         </div>
         <div
@@ -169,7 +169,9 @@ function App() {
         </div>
         <div className="mx-3 md:mx-10 border-2 border-gray-600 rounded-4xl bg-[#FF6FB5] flex flex-col md:flex-row relative z-3">
           <Services2D isMobile={isMobile} />
-          <div className=" absolute pointer-events-none m-2 self-center w-[80%] h-1.5 top-[25%] md:left-[25%] md:w-1.5 md:h-[80%] bg-black rounded-2xl" />
+          <div
+            className={` absolute pointer-events-none m-2 self-center bg-black rounded-2xl ${isMobile ? " w-[80%] h-1.5 top-[25%]" : "left-[30%] w-1.5 h-[80%]"}`}
+          />
           <Projects2D isMobile={isMobile} />
         </div>
         {!isMobile && (
@@ -231,7 +233,9 @@ function App() {
             &copy; {year} Aseel Fatayerji. All rights reserved.
           </p>
           <div className="absolute bottom-0 -right-25 md:right-0 pointer-events-none">
-            <CornerBlob className={"text-[#8E23F8] w-2/3 md:w-full rotate-180 -z-2"} />
+            <CornerBlob
+              className={"text-[#8E23F8] w-2/3 md:w-full rotate-180 -z-2"}
+            />
           </div>
         </footer>
       </main>

@@ -85,7 +85,7 @@ function Projects2D({ isMobile }) {
   return (
     <section
       id="Projects"
-      className="relative isolate w-full min-w-0 md:pl-16 text-black overflow-hidden rounded-b-4xl md:rounded-bl-none md:rounded-r-4xl"
+      className="relative isolate w-full min-w-0 text-black overflow-hidden rounded-b-4xl md:rounded-bl-none md:rounded-r-4xl"
     >
       <div className="relative z-1">
         <motion.h2
@@ -101,10 +101,10 @@ function Projects2D({ isMobile }) {
 
       <div
         ref={grid}
-        className="flex flex-col gap-2 px-5 pt-4 pb-10 lg:flex-row lg:gap-5 lg:overflow-x-auto lg:px-10"
+        className="flex flex-col gap-2 px-5 pt-4 pb-10 lg:flex-row lg:gap-5 lg:overflow-x-auto"
       >
         {prjs.map((project, index) => (
-          <div className="project-card mt-5 w-full lg:w-56 lg:shrink-0" key={project.name}>
+          <div className="project-card mt-5 w-full lg:w-[30%] lg:shrink-0" key={project.name}>
             <Project2D
               name={project.name}
               repo={project.repo}
