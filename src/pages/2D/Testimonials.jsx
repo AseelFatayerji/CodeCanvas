@@ -1,13 +1,9 @@
 import { faStar, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import axios from "axios";
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { SplashBlob } from "../../components/shapes/Blobs";
-
-const INK = "border-[3px] border-[oklch(0.16_0.02_60)]";
-const COLORS = ["#FF6FB5", "#5BE6A6", "#B77BFF", "#FFFFFF"];
-const SPEED = 40;
+import TestimonialCard from "../../components/2D items/TestimonialCard";
 
 function Testimonials() {
   const [reviews, setReviews] = useState([]);
@@ -16,6 +12,8 @@ function Testimonials() {
   const hovering = useRef(false);
   const drag = useRef(null);
   const resumeAt = useRef(0);
+  const speed = 40;
+  const COLORS = ["#FF6FB5", "#5BE6A6", "#B77BFF", "#FFFFFF"];
 
   useEffect(() => {
     const api = axios.create({
@@ -77,7 +75,7 @@ function Testimonials() {
 
     const tick = (now) => {
       const max = el.scrollWidth - el.clientWidth;
-      const step = (Math.min(now - last, 50) / 1000) * SPEED;
+      const step = (Math.min(now - last, 50) / 1000) * speed;
       last = now;
 
       if (
@@ -138,7 +136,7 @@ function Testimonials() {
               Real loud.
             </h2>
             <span
-              className={`${INK} inline-block w-fit h-fit shrink-0 -rotate-4 rounded-[10px] bg-[oklch(0.86_0.19_145)] px-4 py-2 font-extrabold shadow-[4px_4px_0_oklch(0.16_0.02_60)]`}
+              className={`INK inline-block w-fit h-fit shrink-0 -rotate-4 rounded-[10px] bg-[oklch(0.86_0.19_145)] px-4 py-2 font-extrabold shadow-[4px_4px_0_oklch(0.16_0.02_60)]`}
             >
               {avg.toFixed(1)} <FontAwesomeIcon icon={faStar} /> avg
             </span>
@@ -160,54 +158,7 @@ function Testimonials() {
             className="flex min-w-0 cursor-grab gap-6 overflow-x-auto px-1 pb-3 select-none fredoka active:cursor-grabbing scrollbar-none"
           >
             {reviews.map((r) => (
-              <motion.figure
-                key={r.id}
-                initial={{ opacity: 0, y: -24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                style={{ backgroundColor: r.color }}
-                className={`${INK} my-2 grid w-[80%] max-w-72 shrink-0 content-start gap-3.5 rounded-[14px] px-5 pt-5 pb-6 shadow-[6px_6px_0_oklch(0.16_0.02_60)]`}
-              >
-                <div className="flex items-center gap-2">
-                  <span aria-hidden="true">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <FontAwesomeIcon
-                        key={i}
-                        icon={faStar}
-                        className={i < r.rating ? "" : "opacity-25"}
-                      />
-                    ))}
-                  </span>
-                  <b>{r.rating.toFixed(1)}</b>
-                </div>
-                <blockquote className="font-semibold leading-snug wrap-break-word">
-                  {r.quote}
-                </blockquote>
-                <figcaption className="flex items-center gap-3 text-sm text-[oklch(0.36_0.02_60)]">
-                  {r.avatar ? (
-                    <img
-                      src={r.avatar}
-                      alt={`Portrait of ${r.name}`}
-                      draggable={false}
-                      loading="lazy"
-                      className={`${INK} h-12 w-12 shrink-0 rounded-full object-cover`}
-                    />
-                  ) : (
-                    <div
-                      className={`${INK} grid h-12 w-12 shrink-0 place-items-center rounded-full bg-black text-white text-xl`}
-                    >
-                      <FontAwesomeIcon icon={faUser} />
-                    </div>
-                  )}
-                  <span className="min-w-0">
-                    <b className="block text-[oklch(0.16_0.02_60)]">{r.name}</b>
-                    {r.role}
-                  </span>
-                </figcaption>
-                <span className="justify-self-start space-grotesk rounded-md bg-[oklch(0.16_0.02_60)] px-2 py-1 text-xs font-extrabold text-white">
-                  {r.tag}
-                </span>
-              </motion.figure>
+              <TestimonialCard info={r} key={r.name}/>
             ))}
           </div>
         </div>
