@@ -136,7 +136,7 @@ function Testimonials() {
               Real loud.
             </h2>
             <span
-              className={`INK inline-block w-fit h-fit shrink-0 -rotate-4 rounded-[10px] bg-[oklch(0.86_0.19_145)] px-4 py-2 font-extrabold shadow-[4px_4px_0_oklch(0.16_0.02_60)]`}
+              className={`ink inline-block w-fit h-fit shrink-0 -rotate-4 rounded-[10px] bg-[oklch(0.86_0.19_145)] px-4 py-2 font-extrabold shadow-[4px_4px_0_oklch(0.16_0.02_60)]`}
             >
               {avg.toFixed(1)} <FontAwesomeIcon icon={faStar} /> avg
             </span>
